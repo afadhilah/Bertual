@@ -1,0 +1,127 @@
+{
+  "version": "0.1",
+  "notes": "Seed synonym lexicon aligned with target_words_v0.1.json for Baseline B1 and dictionary candidate generation.",
+  "lexicon": {
+    "bisa": {
+      "bisa.1": ["mampu", "dapat", "sanggup"],
+      "bisa.2": ["racun", "toksin"]
+    },
+    "bulan": {
+      "bulan.1": ["rembulan", "satelit"],
+      "bulan.2": ["masa", "periode"]
+    },
+    "rapat": {
+      "rapat.1": ["pertemuan", "sidang", "musyawarah"],
+      "rapat.2": ["erat", "padat", "kedap"]
+    },
+    "tahu": {
+      "tahu.1": ["mengerti", "paham", "sadar"],
+      "tahu.2": ["penganan"]
+    },
+    "kali": {
+      "kali.1": ["sungai", "aliran"],
+      "kali.2": ["frekuensi", "ulangan"]
+    },
+    "genting": {
+      "genting.1": ["gawat", "kritis", "darurat", "tegang"],
+      "genting.2": ["atap"]
+    },
+    "hak": {
+      "hak.1": ["wewenang", "kewenangan", "milik"],
+      "hak.2": ["tumit", "sol"]
+    },
+    "jarak": {
+      "jarak.1": ["rentang", "sela", "bentang"],
+      "jarak.2": ["perdu"]
+    },
+    "karang": {
+      "karang.1": ["terumbu", "batu"],
+      "karang.2": ["cipta", "susun", "tulis"]
+    },
+    "selang": {
+      "selang.1": ["pipa", "saluran"],
+      "selang.2": ["jeda", "antara", "rentang"]
+    },
+    "buku": {
+      "buku.1": ["kitab", "pustaka", "bacaan"],
+      "buku.2": ["ruas", "sendi"]
+    },
+    "gugur": {
+      "gugur.1": ["rontok", "jatuh", "luruh"],
+      "gugur.2": ["tewas", "batal", "kandas"]
+    },
+    "jam": {
+      "jam.1": ["pukul", "waktu"],
+      "jam.2": ["arloji", "lonceng"]
+    },
+    "kembang": {
+      "kembang.1": ["bunga", "puspa", "sekuntum"],
+      "kembang.2": ["mekar", "tumbuh", "mengembang"]
+    },
+    "malang": {
+      "malang.1": ["sial", "celaka", "nahas"],
+      "malang.2": ["melintang"]
+    },
+    "mental": {
+      "mental.1": ["batin", "psikis", "jiwa"],
+      "mental.2": ["memantul", "terpelanting"]
+    },
+    "pasang": {
+      "pasang.1": ["naik", "meluap"],
+      "pasang.2": ["setel", "jodoh"],
+      "pasang.3": ["rakit", "tempatkan"]
+    },
+    "sangsi": {
+      "sangsi.1": ["ragu", "bimbang", "waswas"],
+      "sangsi.2": ["hukuman", "sanksi", "denda"]
+    },
+    "sedang": {
+      "sedang.1": ["tengah", "masih"],
+      "sedang.2": ["menengah", "cukup", "lumayan"]
+    },
+    "beruang": {
+      "beruang.1": ["satwa"],
+      "beruang.2": ["kaya", "berada", "makmur"]
+    },
+    "kepala": {
+      "kepala.1": ["hulu"],
+      "kepala.2": ["pemimpin", "ketua", "pimpinan"]
+    },
+    "kaki": {
+      "kaki.1": ["tungkai"],
+      "kaki.2": ["dasar", "pangkal", "bawah"]
+    },
+    "tangan": {
+      "tangan.1": ["lengan"],
+      "tangan.2": ["kendali", "kuasa", "wewenang"]
+    },
+    "bunga": {
+      "bunga.1": ["kembang", "puspa"],
+      "bunga.2": ["imbalan", "margin", "riba"]
+    },
+    "akar": {
+      "akar.1": ["serabut"],
+      "akar.2": ["pangkal", "sumber", "pokok"]
+    },
+    "jalan": {
+      "jalan.1": ["jalur", "lintasan", "ruas"],
+      "jalan.2": ["cara", "solusi", "upaya"]
+    },
+    "berat": {
+      "berat.1": ["bobot", "pejal"],
+      "berat.2": ["sulit", "sukar", "parah"]
+    },
+    "tajam": {
+      "tajam.1": ["runcing", "lancip"],
+      "tajam.2": ["kritis", "cerdas", "pedas"]
+    },
+    "dingin": {
+      "dingin.1": ["sejuk", "beku", "menggigil"],
+      "dingin.2": ["acuh", "kaku", "cuek"]
+    },
+    "pasar": {
+      "pasar.1": ["pekan", "bazar", "pusat"],
+      "pasar.2": ["perdagangan", "niaga", "ekonomi"]
+    }
+  }
+}

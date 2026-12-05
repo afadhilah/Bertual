@@ -1,0 +1,15 @@
+# Core ML & NLP
+torch>=2.0.0
+transformers>=4.36.0
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.10.0
+scikit-learn>=1.3.0
+tqdm>=4.66.0
+
+# Optional / Later Phases (install as needed in Colab/Kaggle or local)
+# stanza>=1.8.0        # Phase 5: Indonesian UPOS tagger
+# PySastrawi>=1.2.0    # Phase 6: Indonesian stemmer/morphology
+# umap-learn>=0.5.5    # Phase 5: Embedding visualization
+# streamlit>=1.32.0    # Phase 8: Demo application
+# pytest>=8.0.0        # Optional test runner (unittest works out of the box)

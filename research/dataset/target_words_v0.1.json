@@ -1,0 +1,614 @@
+{
+  "version": "0.1",
+  "status": "draft_for_advisor_review",
+  "notes": "30 kata target awal: 20 homonim (batas makna tegas) dan 10 polisemi (kategori analisis terpisah). Gloss ditulis ringkas secara orisinal dengan granularitas kasar (2-3 makna per kata).",
+  "words": [
+    {
+      "word": "bisa",
+      "category": "homonym",
+      "senses": [
+        {
+          "sense_id": "bisa.1",
+          "label": "mampu",
+          "upos": "AUX",
+          "gloss": "mampu, sanggup, atau dapat melakukan suatu tindakan atau pekerjaan",
+          "example": "Saya bisa menyelesaikan laporan ini sebelum sore."
+        },
+        {
+          "sense_id": "bisa.2",
+          "label": "racun",
+          "upos": "NOUN",
+          "gloss": "zat racun berbahaya yang dihasilkan oleh hewan seperti ular atau kalajengking",
+          "example": "Ular kobra itu memiliki bisa yang sangat mematikan."
+        }
+      ]
+    },
+    {
+      "word": "bulan",
+      "category": "homonym",
+      "senses": [
+        {
+          "sense_id": "bulan.1",
+          "label": "satelit_alami",
+          "upos": "NOUN",
+          "gloss": "benda langit yang mengorbit bumi dan tampak bersinar pada malam hari",
+          "example": "Bulan tampak bulat penuh dan terang di langit malam ini."
+        },
+        {
+          "sense_id": "bulan.2",
+          "label": "satuan_waktu",
+          "upos": "NOUN",
+          "gloss": "satuan waktu dalam kalender yang terdiri atas sekitar tiga puluh hari",
+          "example": "Rapat evaluasi proyek akan diadakan pada bulan depan."
+        }
+      ]
+    },
+    {
+      "word": "rapat",
+      "category": "homonym",
+      "senses": [
+        {
+          "sense_id": "rapat.1",
+          "label": "pertemuan",
+          "upos": "NOUN",
+          "gloss": "pertemuan atau sidang resmi untuk membahas dan memutuskan suatu hal",
+          "example": "Semua kepala divisi hadir dalam rapat anggaran pagi ini."
+        },
+        {
+          "sense_id": "rapat.2",
+          "label": "padat_tertutup",
+          "upos": "ADJ",
+          "gloss": "hampir tidak berjarak, sangat dekat, atau tertutup tanpa celah",
+          "example": "Pastikan pintu gerbang sudah tertutup rapat sebelum tidur."
+        }
+      ]
+    },
+    {
+      "word": "tahu",
+      "category": "homonym",
+      "senses": [
+        {
+          "sense_id": "tahu.1",
+          "label": "mengerti",
+          "upos": "VERB",
+          "gloss": "mengerti, menyadari, atau memiliki informasi mengenai suatu hal",
+          "example": "Saya tidak tahu mengapa jadwal keberangkatan ditunda."
+        },
+        {
+          "sense_id": "tahu.2",
+          "label": "makanan",
+          "upos": "NOUN",
+          "gloss": "bahan makanan lunak berwarna putih atau kuning yang terbuat dari endapan sari kedelai",
+          "example": "Ibu menggoreng tahu dan tempe untuk lauk makan siang."
+        }
+      ]
+    },
+    {
+      "word": "kali",
+      "category": "homonym",
+      "senses": [
+        {
+          "sense_id": "kali.1",
+          "label": "sungai",
+          "upos": "NOUN",
+          "gloss": "aliran air besar yang mengalir menuju laut atau sungai",
+          "example": "Air kali meluap ke permukiman warga setelah hujan deras semalaman."
+        },
+        {
+          "sense_id": "kali.2",
+          "label": "frekuensi",
+          "upos": "NOUN",
+          "gloss": "kata penanda kekerapan atau pengulangan terjadinya suatu peristiwa",
+          "example": "Dia sudah tiga kali mengunjungi perpustakaan itu minggu ini."
+        }
+      ]
+    },
+    {
+      "word": "genting",
+      "category": "homonym",
+      "senses": [
+        {
+          "sense_id": "genting.1",
+          "label": "gawat",
+          "upos": "ADJ",
+          "gloss": "berada dalam keadaan sangat berbahaya, tegang, atau kritis",
+          "example": "Situasi keamanan di wilayah perbatasan semakin genting."
+        },
+        {
+          "sense_id": "genting.2",
+          "label": "atap",
+          "upos": "NOUN",
+          "gloss": "penutup atap rumah yang biasanya terbuat dari tanah liat atau keramik",
+          "example": "Tukang bangunan sedang memperbaiki beberapa genting yang bocor."
+        }
+      ]
+    },
+    {
+      "word": "hak",
+      "category": "homonym",
+      "senses": [
+        {
+          "sense_id": "hak.1",
+          "label": "kewenangan",
+          "upos": "NOUN",
+          "gloss": "kewenangan, kepemilikan, atau sesuatu yang semestinya diterima seseorang",
+          "example": "Setiap warga negara memiliki hak yang sama di hadapan hukum."
+        },
+        {
+          "sense_id": "hak.2",
+          "label": "tumit_sepatu",
+          "upos": "NOUN",
+          "gloss": "bagian belakang alas sepatu yang ditinggikan di bawah tumit",
+          "example": "Sepatu dengan hak tinggi itu terasa kurang nyaman dipakai berjalan jauh."
+        }
+      ]
+    },
+    {
+      "word": "jarak",
+      "category": "homonym",
+      "senses": [
+        {
+          "sense_id": "jarak.1",
+          "label": "rentang",
+          "upos": "NOUN",
+          "gloss": "ruang sela atau panjang lintasan di antara dua benda atau tempat",
+          "example": "Jarak antara rumah dan kampus sekitar lima kilometer."
+        },
+        {
+          "sense_id": "jarak.2",
+          "label": "tumbuhan",
+          "upos": "NOUN",
+          "gloss": "jenis tumbuhan perdu yang bijinya dapat diolah menjadi minyak",
+          "example": "Petani menanam pohon jarak di lahan kering sebagai bahan bakar nabati."
+        }
+      ]
+    },
+    {
+      "word": "karang",
+      "category": "homonym",
+      "senses": [
+        {
+          "sense_id": "karang.1",
+          "label": "batu_laut",
+          "upos": "NOUN",
+          "gloss": "batu kapur keras di laut yang terbentuk dari rangka hewan laut",
+          "example": "Kapal nelayan itu nyaris menabrak gugusan karang di perairan dangkal."
+        },
+        {
+          "sense_id": "karang.2",
+          "label": "cipta_tulis",
+          "upos": "VERB",
+          "gloss": "menyusun atau menciptakan tulisan, cerita, atau rangkaian bunga",
+          "example": "Cerita rakyat yang ia karang sangat disukai anak-anak."
+        }
+      ]
+    },
+    {
+      "word": "selang",
+      "category": "homonym",
+      "senses": [
+        {
+          "sense_id": "selang.1",
+          "label": "pipa_lentur",
+          "upos": "NOUN",
+          "gloss": "pipa lentur dari karet atau plastik untuk mengalirkan air atau gas",
+          "example": "Ayah menyiram tanaman di halaman menggunakan selang panjang."
+        },
+        {
+          "sense_id": "selang.2",
+          "label": "jedah_waktu",
+          "upos": "NOUN",
+          "gloss": "rentang waktu atau jarak jeda di antara dua peristiwa",
+          "example": "Selang beberapa menit setelah bel berbunyi, ujian segera dimulai."
+        }
+      ]
+    },
+    {
+      "word": "buku",
+      "category": "homonym",
+      "senses": [
+        {
+          "sense_id": "buku.1",
+          "label": "kitab_bacaan",
+          "upos": "NOUN",
+          "gloss": "kumpulan lembar kertas terjilid yang berisi tulisan atau gambar",
+          "example": "Mahasiswa itu meminjam tiga buku referensi dari perpustakaan."
+        },
+        {
+          "sense_id": "buku.2",
+          "label": "ruas_sendi",
+          "upos": "NOUN",
+          "gloss": "bagian pertemuan antara dua ruas pada batang bambu, tebu, atau jari",
+          "example": "Batang bambu muda itu dipotong tepat di bagian buku batangnya."
+        }
+      ]
+    },
+    {
+      "word": "gugur",
+      "category": "homonym",
+      "senses": [
+        {
+          "sense_id": "gugur.1",
+          "label": "jatuh_rontok",
+          "upos": "VERB",
+          "gloss": "jatuh atau rontok sebelum waktunya seperti daun atau bunga",
+          "example": "Daun-daun kering mulai gugur saat musim kemarau tiba."
+        },
+        {
+          "sense_id": "gugur.2",
+          "label": "tewas_batal",
+          "upos": "VERB",
+          "gloss": "meninggal dalam tugas pertempuran atau dinyatakan batal dalam kompetisi",
+          "example": "Tim favorit itu akhirnya gugur pada babak penyisihan."
+        }
+      ]
+    },
+    {
+      "word": "jam",
+      "category": "homonym",
+      "senses": [
+        {
+          "sense_id": "jam.1",
+          "label": "satuan_waktu",
+          "upos": "NOUN",
+          "gloss": "satuan waktu yang lamanya enam puluh menit atau penunjuk pukul",
+          "example": "Perjalanan kereta menuju Bandung memakan waktu tiga jam."
+        },
+        {
+          "sense_id": "jam.2",
+          "label": "alat_penunjuk_waktu",
+          "upos": "NOUN",
+          "gloss": "alat mekanis atau elektronik untuk mengukur dan menunjukkan waktu",
+          "example": "Jam dinding di ruang tamu berhenti berdetak karena baterainya habis."
+        }
+      ]
+    },
+    {
+      "word": "kembang",
+      "category": "homonym",
+      "senses": [
+        {
+          "sense_id": "kembang.1",
+          "label": "bunga",
+          "upos": "NOUN",
+          "gloss": "bunga tumbuhan yang harum atau berwarna indah",
+          "example": "Taman kota itu dipenuhi kembang warna-warni yang sedang mekar."
+        },
+        {
+          "sense_id": "kembang.2",
+          "label": "mekar_tumbuh",
+          "upos": "VERB",
+          "gloss": "menjadi besar, luas, atau bertambah maju dari keadaan semula",
+          "example": "Adonan roti mulai kembang setelah didiamkan selama satu jam."
+        }
+      ]
+    },
+    {
+      "word": "malang",
+      "category": "homonym",
+      "senses": [
+        {
+          "sense_id": "malang.1",
+          "label": "sial",
+          "upos": "ADJ",
+          "gloss": "bernasib buruk, celaka, atau tidak beruntung",
+          "example": "Sungguh malang nasib pedagang kecil yang lapaknya terbakar itu."
+        },
+        {
+          "sense_id": "malang.2",
+          "label": "melintang",
+          "upos": "VERB",
+          "gloss": "terletak dalam posisi melintang menghalangi jalan",
+          "example": "Sebatang pohon besar tumbang dan malang di tengah jalan desa."
+        }
+      ]
+    },
+    {
+      "word": "mental",
+      "category": "homonym",
+      "senses": [
+        {
+          "sense_id": "mental.1",
+          "label": "kejiwaan",
+          "upos": "NOUN",
+          "gloss": "hal yang berkaitan dengan batin, pikiran, dan ketahanan psikologis",
+          "example": "Kesehatan mental mahasiswa perlu mendapat perhatian serius."
+        },
+        {
+          "sense_id": "mental.2",
+          "label": "terpantul",
+          "upos": "VERB",
+          "gloss": "terpelanting atau memantul kembali setelah membentur sesuatu",
+          "example": "Bola karet itu mental jauh setelah membentur dinding beton."
+        }
+      ]
+    },
+    {
+      "word": "pasang",
+      "category": "homonym",
+      "senses": [
+        {
+          "sense_id": "pasang.1",
+          "label": "air_naik",
+          "upos": "VERB",
+          "gloss": "keadaan permukaan air laut yang naik lebih tinggi dari biasanya",
+          "example": "Air laut mulai pasang menjelang sore hari di pesisir utara."
+        },
+        {
+          "sense_id": "pasang.2",
+          "label": "jodoh_set",
+          "upos": "NOUN",
+          "gloss": "dua benda atau makhluk yang saling melengkapi menjadi satu kesatuan",
+          "example": "Ia membeli dua pasang sepatu olahraga untuk latihan."
+        },
+        {
+          "sense_id": "pasang.3",
+          "label": "memasang",
+          "upos": "VERB",
+          "gloss": "menempatkan, menyalakan, atau merakit suatu alat pada tempatnya",
+          "example": "Teknisi diminta segera pasang kabel jaringan di ruang server."
+        }
+      ]
+    },
+    {
+      "word": "sangsi",
+      "category": "homonym",
+      "senses": [
+        {
+          "sense_id": "sangsi.1",
+          "label": "ragu",
+          "upos": "ADJ",
+          "gloss": "merasa ragu-ragu, bimbang, atau tidak yakin sepenuhnya",
+          "example": "Banyak pengamat masih sangsi terhadap keberhasilan kebijakan baru itu."
+        },
+        {
+          "sense_id": "sangsi.2",
+          "label": "hukuman_nonbaku",
+          "upos": "NOUN",
+          "gloss": "tindakan hukuman atau konsekuensi atas pelanggaran (ejaan tidak baku dari sanksi)",
+          "example": "Pelanggar aturan lalu lintas akan dikenai sangsi administratif."
+        }
+      ]
+    },
+    {
+      "word": "sedang",
+      "category": "homonym",
+      "senses": [
+        {
+          "sense_id": "sedang.1",
+          "label": "aspek_berlangsung",
+          "upos": "AUX",
+          "gloss": "kata penanda bahwa suatu perbuatan masih berlangsung saat ini",
+          "example": "Para peneliti sedang menganalisis data hasil survei lapangan."
+        },
+        {
+          "sense_id": "sedang.2",
+          "label": "menengah_cukup",
+          "upos": "ADJ",
+          "gloss": "berada di tengah-tengah, tidak terlalu besar dan tidak terlalu kecil",
+          "example": "Pilihlah baju berukuran sedang agar pas di badan."
+        }
+      ]
+    },
+    {
+      "word": "beruang",
+      "category": "homonym",
+      "senses": [
+        {
+          "sense_id": "beruang.1",
+          "label": "hewan",
+          "upos": "NOUN",
+          "gloss": "hewan mamalia besar berbulu tebal yang hidup di hutan",
+          "example": "Penjaga taman nasional melihat seekor beruang madu di tepi sungai."
+        },
+        {
+          "sense_id": "beruang.2",
+          "label": "kaya_berharta",
+          "upos": "ADJ",
+          "gloss": "memiliki banyak uang atau berada dalam kondisi ekonomi berkecukupan",
+          "example": "Keluarga beruang itu sering menyumbang untuk pembangunan sekolah."
+        }
+      ]
+    },
+    {
+      "word": "kepala",
+      "category": "polysemy",
+      "senses": [
+        {
+          "sense_id": "kepala.1",
+          "label": "bagian_tubuh",
+          "upos": "NOUN",
+          "gloss": "bagian tubuh paling atas pada manusia atau bagian depan pada hewan",
+          "example": "Pengendara sepeda motor wajib memakai helm untuk melindungi kepala."
+        },
+        {
+          "sense_id": "kepala.2",
+          "label": "pemimpin",
+          "upos": "NOUN",
+          "gloss": "orang yang memimpin atau mengepalai suatu lembaga, bagian, atau keluarga",
+          "example": "Kepala sekolah menyampaikan sambutan pada upacara pembukaan."
+        }
+      ]
+    },
+    {
+      "word": "kaki",
+      "category": "polysemy",
+      "senses": [
+        {
+          "sense_id": "kaki.1",
+          "label": "anggota_tubuh",
+          "upos": "NOUN",
+          "gloss": "anggota tubuh bagian bawah yang digunakan untuk berdiri dan berjalan",
+          "example": "Atlet lari itu mengalami cedera ringan pada kaki kanannya."
+        },
+        {
+          "sense_id": "kaki.2",
+          "label": "bagian_bawah_penopang",
+          "upos": "NOUN",
+          "gloss": "bagian paling bawah atau penopang dari benda maupun kenampakan alam seperti gunung",
+          "example": "Desa wisata tersebut terletak tepat di kaki gunung berapi."
+        }
+      ]
+    },
+    {
+      "word": "tangan",
+      "category": "polysemy",
+      "senses": [
+        {
+          "sense_id": "tangan.1",
+          "label": "anggota_tubuh",
+          "upos": "NOUN",
+          "gloss": "anggota tubuh dari siku hingga ujung jari untuk memegang dan bekerja",
+          "example": "Cuci tangan dengan sabun sebelum menyantap makanan."
+        },
+        {
+          "sense_id": "tangan.2",
+          "label": "kuasa_kendali",
+          "upos": "NOUN",
+          "gloss": "kekuasaan, kendali, atau kepemilikan atas suatu hal secara kiasan",
+          "example": "Nasib perusahaan kini berada di tangan direktur yang baru."
+        }
+      ]
+    },
+    {
+      "word": "bunga",
+      "category": "polysemy",
+      "senses": [
+        {
+          "sense_id": "bunga.1",
+          "label": "bagian_tumbuhan",
+          "upos": "NOUN",
+          "gloss": "bagian tumbuhan yang akan menjadi buah, biasanya berwarna indah dan harum",
+          "example": "Bunga melati di teras rumah mengeluarkan aroma yang lembut."
+        },
+        {
+          "sense_id": "bunga.2",
+          "label": "imbalan_pinjaman",
+          "upos": "NOUN",
+          "gloss": "imbalan jasa atas pinjaman atau simpanan uang di lembaga keuangan",
+          "example": "Bank menawarkan kredit usaha rakyat dengan bunga yang rendah."
+        }
+      ]
+    },
+    {
+      "word": "akar",
+      "category": "polysemy",
+      "senses": [
+        {
+          "sense_id": "akar.1",
+          "label": "bagian_tumbuhan",
+          "upos": "NOUN",
+          "gloss": "bagian tumbuhan yang tertanam di dalam tanah untuk menyerap air dan zat hara",
+          "example": "Akar pohon beringin itu mencengkeram tanah dengan sangat kuat."
+        },
+        {
+          "sense_id": "akar.2",
+          "label": "penyebab_utama",
+          "upos": "NOUN",
+          "gloss": "sumber, pangkal, atau penyebab utama dari suatu persoalan",
+          "example": "Tim audit berusaha menemukan akar permasalahan kerugian tersebut."
+        }
+      ]
+    },
+    {
+      "word": "jalan",
+      "category": "polysemy",
+      "senses": [
+        {
+          "sense_id": "jalan.1",
+          "label": "lintasan_fisik",
+          "upos": "NOUN",
+          "gloss": "tempat atau lintasan yang dibuat untuk dilalui orang dan kendaraan",
+          "example": "Pemerintah memperbaiki jalan berlubang di jalur utama kota."
+        },
+        {
+          "sense_id": "jalan.2",
+          "label": "cara_solusi",
+          "upos": "NOUN",
+          "gloss": "cara, upaya, atau solusi untuk menyelesaikan suatu masalah",
+          "example": "Dialog terbuka menjadi jalan terbaik untuk mencapai kesepakatan."
+        }
+      ]
+    },
+    {
+      "word": "berat",
+      "category": "polysemy",
+      "senses": [
+        {
+          "sense_id": "berat.1",
+          "label": "massa_fisik",
+          "upos": "ADJ",
+          "gloss": "memiliki bobot atau massa fisik yang besar sehingga sukar diangkat",
+          "example": "Koper besi itu terlalu berat untuk diangkat seorang diri."
+        },
+        {
+          "sense_id": "berat.2",
+          "label": "sulit_parah",
+          "upos": "ADJ",
+          "gloss": "sukar dijalani, membutuhkan tenaga besar, atau bersifat serius dan parah",
+          "example": "Tim harus menghadapi tantangan berat pada pertandingan final."
+        }
+      ]
+    },
+    {
+      "word": "tajam",
+      "category": "polysemy",
+      "senses": [
+        {
+          "sense_id": "tajam.1",
+          "label": "mudah_memotong",
+          "upos": "ADJ",
+          "gloss": "bermata tipis atau runcing sehingga mudah melukai atau memotong benda",
+          "example": "Koki menggunakan pisau tajam untuk mengiris daging dengan rapi."
+        },
+        {
+          "sense_id": "tajam.2",
+          "label": "kritis_tajam_pikiran",
+          "upos": "ADJ",
+          "gloss": "bersifat cerdas, kritis, pedas, atau sangat jelas dalam pengamatan",
+          "example": "Analisisnya yang tajam membuka sudut pandang baru dalam diskusi."
+        }
+      ]
+    },
+    {
+      "word": "dingin",
+      "category": "polysemy",
+      "senses": [
+        {
+          "sense_id": "dingin.1",
+          "label": "suhu_rendah",
+          "upos": "ADJ",
+          "gloss": "bersuhu rendah atau terasa sejuk hingga menggigil",
+          "example": "Udara pagi di dataran tinggi itu terasa sangat dingin."
+        },
+        {
+          "sense_id": "dingin.2",
+          "label": "sikap_acuh",
+          "upos": "ADJ",
+          "gloss": "bersikap tidak ramah, kaku, atau kurang menunjukkan kehangatan emosi",
+          "example": "Sambutannya yang dingin membuat suasana pertemuan menjadi canggung."
+        }
+      ]
+    },
+    {
+      "word": "pasar",
+      "category": "polysemy",
+      "senses": [
+        {
+          "sense_id": "pasar.1",
+          "label": "tempat_fisik",
+          "upos": "NOUN",
+          "gloss": "tempat fisik bertemunya penjual dan pembeli untuk transaksi barang",
+          "example": "Ibu pergi ke pasar tradisional pagi ini untuk membeli sayuran segar."
+        },
+        {
+          "sense_id": "pasar.2",
+          "label": "mekanisme_ekonomi",
+          "upos": "NOUN",
+          "gloss": "lingkup permintaan, penawaran, dan persaingan perdagangan suatu produk",
+          "example": "Produk kopi lokal mulai menembus pasar internasional tahun ini."
+        }
+      ]
+    }
+  ]
+}
