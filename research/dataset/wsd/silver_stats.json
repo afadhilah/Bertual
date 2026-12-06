@@ -1,0 +1,419 @@
+{
+  "total_target_words": 100,
+  "words_with_ge2_senses": 100,
+  "total_raw_wikipedia": 1823,
+  "total_authored_rare_sense": 137,
+  "total_clean_in_sense": 1805,
+  "special_filtered": {
+    "TIDAK_ADA": 98,
+    "PROPER_NOUN": 57
+  },
+  "clean_by_category": {
+    "homonym": 1117,
+    "polysemy": 688
+  },
+  "ls_items_with_single_word_substitutes": 1368,
+  "ls_items_no_single_word_substitute": 437,
+  "per_word_sense_distribution": {
+    "akan": {
+      "akan_01": 16,
+      "akan_02": 3
+    },
+    "akar": {
+      "akar_01": 13,
+      "akar_02": 1
+    },
+    "aki": {
+      "aki_01": 4,
+      "aki_02": 3
+    },
+    "apel": {
+      "apel_01": 11,
+      "apel_02": 8
+    },
+    "asam": {
+      "asam_01": 20,
+      "asam_02": 2
+    },
+    "badan": {
+      "badan_01": 10,
+      "badan_02": 12
+    },
+    "bagi": {
+      "bagi_02": 15,
+      "bagi_01": 3
+    },
+    "baku": {
+      "baku_01": 17,
+      "baku_02": 3
+    },
+    "ban": {
+      "ban_01": 13,
+      "ban_02": 3
+    },
+    "bandar": {
+      "bandar_01": 25,
+      "bandar_02": 8
+    },
+    "bangun": {
+      "bangun_02": 6,
+      "bangun_01": 3
+    },
+    "baru": {
+      "baru_01": 14,
+      "baru_02": 2
+    },
+    "bebek": {
+      "bebek_01": 13,
+      "bebek_02": 8
+    },
+    "bekas": {
+      "bekas_02": 14,
+      "bekas_01": 2
+    },
+    "beku": {
+      "beku_01": 18,
+      "beku_02": 3
+    },
+    "berat": {
+      "berat_01": 12,
+      "berat_02": 5
+    },
+    "beruang": {
+      "beruang_01": 19,
+      "beruang_02": 8
+    },
+    "bintang": {
+      "bintang_01": 14,
+      "bintang_02": 2
+    },
+    "bisa": {
+      "bisa_02": 6,
+      "bisa_01": 11
+    },
+    "buah": {
+      "buah_01": 17,
+      "buah_02": 3
+    },
+    "buat": {
+      "buat_01": 2,
+      "buat_02": 3
+    },
+    "buku": {
+      "buku_01": 29,
+      "buku_02": 1
+    },
+    "bulan": {
+      "bulan_01": 17,
+      "bulan_02": 12
+    },
+    "bunga": {
+      "bunga_01": 24,
+      "bunga_02": 6
+    },
+    "cabang": {
+      "cabang_01": 3,
+      "cabang_02": 15
+    },
+    "cair": {
+      "cair_01": 17,
+      "cair_02": 3
+    },
+    "dalam": {
+      "dalam_02": 22,
+      "dalam_01": 3
+    },
+    "dara": {
+      "dara_02": 3,
+      "dara_01": 3
+    },
+    "derajat": {
+      "derajat_01": 8,
+      "derajat_02": 4
+    },
+    "dingin": {
+      "dingin_01": 20,
+      "dingin_02": 2
+    },
+    "gas": {
+      "gas_01": 21,
+      "gas_02": 3
+    },
+    "gelap": {
+      "gelap_01": 10,
+      "gelap_02": 8
+    },
+    "gelar": {
+      "gelar_01": 22,
+      "gelar_02": 3
+    },
+    "genting": {
+      "genting_02": 4,
+      "genting_01": 4
+    },
+    "gugur": {
+      "gugur_01": 2,
+      "gugur_02": 17
+    },
+    "hak": {
+      "hak_01": 25,
+      "hak_02": 5
+    },
+    "halus": {
+      "halus_01": 6,
+      "halus_02": 2
+    },
+    "hangat": {
+      "hangat_01": 14,
+      "hangat_02": 3
+    },
+    "hati": {
+      "hati_01": 11,
+      "hati_02": 6
+    },
+    "jalan": {
+      "jalan_01": 21,
+      "jalan_02": 3
+    },
+    "jam": {
+      "jam_01": 14,
+      "jam_02": 10
+    },
+    "jarak": {
+      "jarak_01": 27,
+      "jarak_02": 3
+    },
+    "jatuh": {
+      "jatuh_01": 9,
+      "jatuh_02": 6
+    },
+    "kabur": {
+      "kabur_01": 7,
+      "kabur_02": 7
+    },
+    "kaca": {
+      "kaca_01": 22,
+      "kaca_02": 3
+    },
+    "kaki": {
+      "kaki_01": 16,
+      "kaki_02": 4
+    },
+    "kala": {
+      "kala_01": 12,
+      "kala_02": 3
+    },
+    "kali": {
+      "kali_02": 16,
+      "kali_01": 3
+    },
+    "kapal": {
+      "kapal_01": 22,
+      "kapal_02": 3
+    },
+    "karang": {
+      "karang_01": 19,
+      "karang_02": 8
+    },
+    "kembang": {
+      "kembang_01": 3,
+      "kembang_02": 3
+    },
+    "kepala": {
+      "kepala_01": 3,
+      "kepala_02": 7
+    },
+    "keras": {
+      "keras_01": 17,
+      "keras_02": 2
+    },
+    "koma": {
+      "koma_02": 5,
+      "koma_01": 8
+    },
+    "kunci": {
+      "kunci_02": 5,
+      "kunci_01": 7
+    },
+    "lama": {
+      "lama_01": 6,
+      "lama_02": 3
+    },
+    "lewat": {
+      "lewat_02": 6,
+      "lewat_01": 3
+    },
+    "manis": {
+      "manis_01": 20,
+      "manis_02": 2
+    },
+    "masa": {
+      "masa_01": 21,
+      "masa_02": 3
+    },
+    "massa": {
+      "massa_01": 15,
+      "massa_02": 6
+    },
+    "mata": {
+      "mata_01": 15,
+      "mata_02": 6
+    },
+    "matang": {
+      "matang_01": 13,
+      "matang_02": 3
+    },
+    "membaca": {
+      "membaca_02": 1,
+      "membaca_01": 11
+    },
+    "mental": {
+      "mental_01": 30,
+      "mental_02": 8
+    },
+    "mulut": {
+      "mulut_01": 22,
+      "mulut_02": 3
+    },
+    "naik": {
+      "naik_02": 4,
+      "naik_01": 3
+    },
+    "pacar": {
+      "pacar_02": 3,
+      "pacar_01": 3
+    },
+    "pahit": {
+      "pahit_01": 12,
+      "pahit_02": 3
+    },
+    "paku": {
+      "paku_01": 7,
+      "paku_02": 14
+    },
+    "panas": {
+      "panas_01": 19,
+      "panas_02": 2
+    },
+    "pangkat": {
+      "pangkat_01": 14,
+      "pangkat_02": 8
+    },
+    "pasar": {
+      "pasar_01": 12,
+      "pasar_02": 10
+    },
+    "pecah": {
+      "pecah_01": 5,
+      "pecah_02": 3
+    },
+    "peluru": {
+      "peluru_01": 21,
+      "peluru_02": 3
+    },
+    "perak": {
+      "perak_01": 14,
+      "perak_02": 3
+    },
+    "pesan": {
+      "pesan_01": 25,
+      "pesan_02": 1
+    },
+    "pinang": {
+      "pinang_01": 11,
+      "pinang_02": 3
+    },
+    "pos": {
+      "pos_01": 14,
+      "pos_02": 5
+    },
+    "pukul": {
+      "pukul_02": 17,
+      "pukul_01": 5
+    },
+    "putus": {
+      "putus_02": 3,
+      "putus_01": 3
+    },
+    "rapat": {
+      "rapat_01": 13,
+      "rapat_02": 3
+    },
+    "salam": {
+      "salam_01": 13,
+      "salam_02": 3
+    },
+    "sampai": {
+      "sampai_02": 9,
+      "sampai_01": 3
+    },
+    "sari": {
+      "sari_01": 12,
+      "sari_02": 3
+    },
+    "sedang": {
+      "sedang_01": 8,
+      "sedang_02": 6
+    },
+    "sel": {
+      "sel_01": 21,
+      "sel_02": 3
+    },
+    "selang": {
+      "selang_01": 2,
+      "selang_02": 4
+    },
+    "semi": {
+      "semi_01": 5,
+      "semi_02": 6
+    },
+    "seri": {
+      "seri_01": 22,
+      "seri_02": 3
+    },
+    "sumber": {
+      "sumber_01": 9,
+      "sumber_02": 13
+    },
+    "tahu": {
+      "tahu_02": 22,
+      "tahu_01": 5
+    },
+    "tajam": {
+      "tajam_01": 11,
+      "tajam_02": 4
+    },
+    "tangan": {
+      "tangan_01": 11,
+      "tangan_02": 6
+    },
+    "tawar": {
+      "tawar_01": 21,
+      "tawar_02": 3
+    },
+    "terang": {
+      "terang_01": 5,
+      "terang_02": 2
+    },
+    "teras": {
+      "teras_01": 4,
+      "teras_02": 1
+    },
+    "tim": {
+      "tim_02": 3,
+      "tim_01": 21
+    },
+    "titik": {
+      "titik_01": 16,
+      "titik_02": 3
+    },
+    "turun": {
+      "turun_02": 3,
+      "turun_01": 3
+    },
+    "virus": {
+      "virus_01": 16,
+      "virus_02": 6
+    }
+  }
+}

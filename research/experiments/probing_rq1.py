@@ -84,7 +84,9 @@ def run_probe(
     ]
     if target_word:
         records = [
-            r for r in records if r["target_word"].lower() == target_word.lower()
+            r
+            for r in records
+            if (r.get("target") or r.get("target_word", "")).lower() == target_word.lower()
         ]
     if not records:
         raise ValueError(f"No records found for target_word={target_word!r} in {data_path}")
@@ -100,10 +102,11 @@ def run_probe(
         vecs = []
         labels = []
         for rec in records:
+            t_word = rec.get("target") or rec.get("target_word")
             aligned = encoder.align(
                 rec["sentence"],
                 int(rec["target_index"]),
-                expected_target_word=rec["target_word"],
+                expected_target_word=t_word,
             )
             vecs.append(encoder.encode_target(aligned, layer_strategy=strategy))
             labels.append(rec["sense_id"])

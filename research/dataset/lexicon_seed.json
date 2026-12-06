@@ -1,127 +1,1130 @@
 {
-  "version": "0.1",
-  "notes": "Seed synonym lexicon aligned with target_words_v0.1.json for Baseline B1 and dictionary candidate generation.",
+  "version": "0.3",
+  "notes": "Seed synonym lexicon aligned with research/dataset/wsd/senses.jsonl (100 target words: 60 homonyms + 40 polysemes, sense_id format word_01/word_02).",
   "lexicon": {
     "bisa": {
-      "bisa.1": ["mampu", "dapat", "sanggup"],
-      "bisa.2": ["racun", "toksin"]
+      "bisa_01": [
+        "mampu",
+        "dapat",
+        "sanggup"
+      ],
+      "bisa_02": [
+        "racun",
+        "toksin"
+      ]
+    },
+    "apel": {
+      "apel_01": [
+        "buah"
+      ],
+      "apel_02": [
+        "upacara",
+        "barisan",
+        "perhimpunan"
+      ]
     },
     "bulan": {
-      "bulan.1": ["rembulan", "satelit"],
-      "bulan.2": ["masa", "periode"]
-    },
-    "rapat": {
-      "rapat.1": ["pertemuan", "sidang", "musyawarah"],
-      "rapat.2": ["erat", "padat", "kedap"]
+      "bulan_01": [
+        "rembulan",
+        "satelit"
+      ],
+      "bulan_02": [
+        "masa",
+        "periode"
+      ]
     },
     "tahu": {
-      "tahu.1": ["mengerti", "paham", "sadar"],
-      "tahu.2": ["penganan"]
+      "tahu_01": [
+        "mengerti",
+        "paham",
+        "sadar"
+      ],
+      "tahu_02": [
+        "penganan"
+      ]
     },
     "kali": {
-      "kali.1": ["sungai", "aliran"],
-      "kali.2": ["frekuensi", "ulangan"]
+      "kali_01": [
+        "sungai",
+        "aliran"
+      ],
+      "kali_02": [
+        "frekuensi",
+        "ulangan"
+      ]
     },
     "genting": {
-      "genting.1": ["gawat", "kritis", "darurat", "tegang"],
-      "genting.2": ["atap"]
+      "genting_01": [
+        "gawat",
+        "kritis",
+        "darurat",
+        "tegang"
+      ],
+      "genting_02": [
+        "atap"
+      ]
     },
-    "hak": {
-      "hak.1": ["wewenang", "kewenangan", "milik"],
-      "hak.2": ["tumit", "sol"]
+    "rapat": {
+      "rapat_01": [
+        "pertemuan",
+        "sidang",
+        "musyawarah"
+      ],
+      "rapat_02": [
+        "erat",
+        "padat",
+        "kedap"
+      ]
     },
-    "jarak": {
-      "jarak.1": ["rentang", "sela", "bentang"],
-      "jarak.2": ["perdu"]
+    "pukul": {
+      "pukul_01": [
+        "hantam",
+        "ketuk",
+        "tabuh"
+      ],
+      "pukul_02": [
+        "jam",
+        "waktu"
+      ]
     },
-    "karang": {
-      "karang.1": ["terumbu", "batu"],
-      "karang.2": ["cipta", "susun", "tulis"]
+    "semi": {
+      "semi_01": [
+        "tunas",
+        "pucuk"
+      ],
+      "semi_02": [
+        "setengah",
+        "sebagian",
+        "separuh"
+      ]
     },
-    "selang": {
-      "selang.1": ["pipa", "saluran"],
-      "selang.2": ["jeda", "antara", "rentang"]
+    "paku": {
+      "paku_01": [
+        "pasak",
+        "peniti"
+      ],
+      "paku_02": [
+        "pakis"
+      ]
     },
     "buku": {
-      "buku.1": ["kitab", "pustaka", "bacaan"],
-      "buku.2": ["ruas", "sendi"]
+      "buku_01": [
+        "kitab",
+        "pustaka",
+        "bacaan"
+      ],
+      "buku_02": [
+        "ruas",
+        "sendi"
+      ]
+    },
+    "hak": {
+      "hak_01": [
+        "wewenang",
+        "kewenangan",
+        "milik"
+      ],
+      "hak_02": [
+        "tumit",
+        "sol"
+      ]
+    },
+    "jarak": {
+      "jarak_01": [
+        "rentang",
+        "sela",
+        "bentang"
+      ],
+      "jarak_02": [
+        "perdu"
+      ]
+    },
+    "karang": {
+      "karang_01": [
+        "terumbu",
+        "batu"
+      ],
+      "karang_02": [
+        "cipta",
+        "susun",
+        "tulis"
+      ]
+    },
+    "selang": {
+      "selang_01": [
+        "pipa",
+        "saluran"
+      ],
+      "selang_02": [
+        "jeda",
+        "antara",
+        "rentang"
+      ]
     },
     "gugur": {
-      "gugur.1": ["rontok", "jatuh", "luruh"],
-      "gugur.2": ["tewas", "batal", "kandas"]
+      "gugur_01": [
+        "rontok",
+        "jatuh",
+        "luruh"
+      ],
+      "gugur_02": [
+        "tewas",
+        "batal",
+        "kandas"
+      ]
     },
     "jam": {
-      "jam.1": ["pukul", "waktu"],
-      "jam.2": ["arloji", "lonceng"]
-    },
-    "kembang": {
-      "kembang.1": ["bunga", "puspa", "sekuntum"],
-      "kembang.2": ["mekar", "tumbuh", "mengembang"]
-    },
-    "malang": {
-      "malang.1": ["sial", "celaka", "nahas"],
-      "malang.2": ["melintang"]
+      "jam_01": [
+        "pukul",
+        "waktu"
+      ],
+      "jam_02": [
+        "arloji",
+        "lonceng"
+      ]
     },
     "mental": {
-      "mental.1": ["batin", "psikis", "jiwa"],
-      "mental.2": ["memantul", "terpelanting"]
-    },
-    "pasang": {
-      "pasang.1": ["naik", "meluap"],
-      "pasang.2": ["setel", "jodoh"],
-      "pasang.3": ["rakit", "tempatkan"]
-    },
-    "sangsi": {
-      "sangsi.1": ["ragu", "bimbang", "waswas"],
-      "sangsi.2": ["hukuman", "sanksi", "denda"]
+      "mental_01": [
+        "batin",
+        "psikis",
+        "jiwa"
+      ],
+      "mental_02": [
+        "memantul",
+        "terpelanting"
+      ]
     },
     "sedang": {
-      "sedang.1": ["tengah", "masih"],
-      "sedang.2": ["menengah", "cukup", "lumayan"]
+      "sedang_01": [
+        "tengah",
+        "masih"
+      ],
+      "sedang_02": [
+        "menengah",
+        "cukup",
+        "lumayan"
+      ]
     },
     "beruang": {
-      "beruang.1": ["satwa"],
-      "beruang.2": ["kaya", "berada", "makmur"]
+      "beruang_01": [
+        "satwa"
+      ],
+      "beruang_02": [
+        "kaya",
+        "berada",
+        "makmur"
+      ]
+    },
+    "teras": {
+      "teras_01": [
+        "serambi",
+        "beranda"
+      ],
+      "teras_02": [
+        "inti",
+        "utama",
+        "pokok"
+      ]
+    },
+    "pesan": {
+      "pesan_01": [
+        "amanat",
+        "nasihat",
+        "informasi"
+      ],
+      "pesan_02": [
+        "minta",
+        "order",
+        "tempah"
+      ]
+    },
+    "bandar": {
+      "bandar_01": [
+        "pelabuhan",
+        "dermaga",
+        "saluran"
+      ],
+      "bandar_02": [
+        "pemodal",
+        "pengepul",
+        "pengendali"
+      ]
+    },
+    "membaca": {
+      "membaca_01": [
+        "menelaah",
+        "menyimak",
+        "melafalkan"
+      ],
+      "membaca_02": [
+        "menafsirkan",
+        "memahami",
+        "memperkirakan"
+      ]
     },
     "kepala": {
-      "kepala.1": ["hulu"],
-      "kepala.2": ["pemimpin", "ketua", "pimpinan"]
+      "kepala_01": [
+        "hulu"
+      ],
+      "kepala_02": [
+        "pemimpin",
+        "ketua",
+        "pimpinan"
+      ]
     },
     "kaki": {
-      "kaki.1": ["tungkai"],
-      "kaki.2": ["dasar", "pangkal", "bawah"]
-    },
-    "tangan": {
-      "tangan.1": ["lengan"],
-      "tangan.2": ["kendali", "kuasa", "wewenang"]
+      "kaki_01": [
+        "tungkai"
+      ],
+      "kaki_02": [
+        "dasar",
+        "pangkal",
+        "bawah"
+      ]
     },
     "bunga": {
-      "bunga.1": ["kembang", "puspa"],
-      "bunga.2": ["imbalan", "margin", "riba"]
+      "bunga_01": [
+        "kembang",
+        "puspa"
+      ],
+      "bunga_02": [
+        "imbalan",
+        "margin",
+        "riba"
+      ]
     },
     "akar": {
-      "akar.1": ["serabut"],
-      "akar.2": ["pangkal", "sumber", "pokok"]
-    },
-    "jalan": {
-      "jalan.1": ["jalur", "lintasan", "ruas"],
-      "jalan.2": ["cara", "solusi", "upaya"]
+      "akar_01": [
+        "serabut"
+      ],
+      "akar_02": [
+        "pangkal",
+        "sumber",
+        "pokok"
+      ]
     },
     "berat": {
-      "berat.1": ["bobot", "pejal"],
-      "berat.2": ["sulit", "sukar", "parah"]
+      "berat_01": [
+        "bobot",
+        "pejal"
+      ],
+      "berat_02": [
+        "sulit",
+        "sukar",
+        "parah"
+      ]
     },
     "tajam": {
-      "tajam.1": ["runcing", "lancip"],
-      "tajam.2": ["kritis", "cerdas", "pedas"]
+      "tajam_01": [
+        "runcing",
+        "lancip"
+      ],
+      "tajam_02": [
+        "kritis",
+        "cerdas",
+        "pedas"
+      ]
     },
-    "dingin": {
-      "dingin.1": ["sejuk", "beku", "menggigil"],
-      "dingin.2": ["acuh", "kaku", "cuek"]
+    "salam": {
+      "salam_01": [
+        "sapaan",
+        "penghormatan",
+        "ucapan"
+      ],
+      "salam_02": [
+        "rempah",
+        "bumbu"
+      ]
+    },
+    "kabur": {
+      "kabur_01": [
+        "melarikan",
+        "minggat",
+        "lolos"
+      ],
+      "kabur_02": [
+        "buram",
+        "samar",
+        "rabun"
+      ]
+    },
+    "tawar": {
+      "tawar_01": [
+        "hambar",
+        "polos"
+      ],
+      "tawar_02": [
+        "runding",
+        "aju"
+      ]
+    },
+    "pacar": {
+      "pacar_01": [
+        "kekasih",
+        "pasangan",
+        "tambatan"
+      ],
+      "pacar_02": [
+        "inai",
+        "henna"
+      ]
+    },
+    "dara": {
+      "dara_01": [
+        "gadis",
+        "perawan",
+        "pemudi"
+      ],
+      "dara_02": [
+        "merpati",
+        "punai"
+      ]
+    },
+    "baku": {
+      "baku_01": [
+        "standar",
+        "resmi",
+        "pokok"
+      ],
+      "baku_02": [
+        "saling",
+        "berbalasan"
+      ]
+    },
+    "kembang": {
+      "kembang_01": [
+        "bunga",
+        "puspa"
+      ],
+      "kembang_02": [
+        "mekar",
+        "tumbuh",
+        "berkembang"
+      ]
+    },
+    "massa": {
+      "massa_01": [
+        "bobot",
+        "berat"
+      ],
+      "massa_02": [
+        "kerumunan",
+        "khalayak",
+        "rakyat"
+      ]
+    },
+    "seri": {
+      "seri_01": [
+        "rangkaian",
+        "serial",
+        "edisi"
+      ],
+      "seri_02": [
+        "imbang",
+        "draw",
+        "seimbang"
+      ]
+    },
+    "kapal": {
+      "kapal_01": [
+        "perahu",
+        "bahtera",
+        "armada"
+      ],
+      "kapal_02": [
+        "kalus",
+        "belulang"
+      ]
+    },
+    "peluru": {
+      "peluru_01": [
+        "proyektil",
+        "amunisi",
+        "mimis"
+      ],
+      "peluru_02": [
+        "bola"
+      ]
+    },
+    "perak": {
+      "perak_01": [
+        "logam",
+        "argentum"
+      ],
+      "perak_02": [
+        "rupiah"
+      ]
+    },
+    "asam": {
+      "asam_01": [
+        "masam",
+        "kecut"
+      ],
+      "asam_02": [
+        "tamarind"
+      ]
+    },
+    "pinang": {
+      "pinang_01": [
+        "jambe",
+        "palem"
+      ],
+      "pinang_02": [
+        "lamar",
+        "meminang",
+        "ajak"
+      ]
+    },
+    "sari": {
+      "sari_01": [
+        "pati",
+        "inti",
+        "ekstrak"
+      ],
+      "sari_02": [
+        "busana",
+        "kain"
+      ]
+    },
+    "kaca": {
+      "kaca_01": [
+        "gelas",
+        "cermin",
+        "kristal"
+      ],
+      "kaca_02": [
+        "halaman",
+        "muka"
+      ]
+    },
+    "ban": {
+      "ban_01": [
+        "roda"
+      ],
+      "ban_02": [
+        "sabuk",
+        "pita",
+        "ikat"
+      ]
+    },
+    "gas": {
+      "gas_01": [
+        "uap",
+        "udara",
+        "zat"
+      ],
+      "gas_02": [
+        "akselerator",
+        "pedal"
+      ]
+    },
+    "aki": {
+      "aki_01": [
+        "baterai",
+        "akumulator"
+      ],
+      "aki_02": [
+        "kakek",
+        "eyang",
+        "datuk"
+      ]
+    },
+    "koma": {
+      "koma_01": [
+        "jeda",
+        "pemisah"
+      ],
+      "koma_02": [
+        "pingsan",
+        "ketidaksadaran"
+      ]
+    },
+    "titik": {
+      "titik_01": [
+        "noktah",
+        "posisi",
+        "lokasi"
+      ],
+      "titik_02": [
+        "tetes",
+        "rintik",
+        "butir"
+      ]
+    },
+    "dalam": {
+      "dalam_01": [
+        "mendalam",
+        "curam",
+        "palung"
+      ],
+      "dalam_02": [
+        "pada",
+        "selama"
+      ]
+    },
+    "sampai": {
+      "sampai_01": [
+        "tiba",
+        "datang",
+        "mencapai"
+      ],
+      "sampai_02": [
+        "hingga",
+        "batasan"
+      ]
+    },
+    "lewat": {
+      "lewat_01": [
+        "melintas",
+        "berlalu",
+        "melampaui"
+      ],
+      "lewat_02": [
+        "melalui",
+        "via",
+        "dengan"
+      ]
+    },
+    "bagi": {
+      "bagi_01": [
+        "pecah",
+        "pisahkan",
+        "distribusi"
+      ],
+      "bagi_02": [
+        "untuk",
+        "buat",
+        "terhadap"
+      ]
+    },
+    "buat": {
+      "buat_01": [
+        "cipta",
+        "bikin",
+        "kerjakan"
+      ],
+      "buat_02": [
+        "untuk",
+        "bagi",
+        "guna"
+      ]
+    },
+    "akan": {
+      "akan_01": [
+        "bakal",
+        "hendak"
+      ],
+      "akan_02": [
+        "terhadap",
+        "mengenai",
+        "tentang"
+      ]
+    },
+    "baru": {
+      "baru_01": [
+        "anyar",
+        "mutakhir",
+        "modern"
+      ],
+      "baru_02": [
+        "barusan",
+        "kemudian",
+        "hanya"
+      ]
+    },
+    "lama": {
+      "lama_01": [
+        "panjang",
+        "berkepanjangan"
+      ],
+      "lama_02": [
+        "kuno",
+        "terdahulu",
+        "lawas",
+        "usang"
+      ]
+    },
+    "bangun": {
+      "bangun_01": [
+        "terjaga",
+        "sadar",
+        "bangkit"
+      ],
+      "bangun_02": [
+        "bentuk",
+        "struktur",
+        "dirikan"
+      ]
+    },
+    "bebek": {
+      "bebek_01": [
+        "itik",
+        "unggas"
+      ],
+      "bebek_02": [
+        "motor"
+      ]
+    },
+    "sel": {
+      "sel_01": [
+        "unit",
+        "elemen"
+      ],
+      "sel_02": [
+        "bilik",
+        "tahanan",
+        "penjara"
+      ]
+    },
+    "pos": {
+      "pos_01": [
+        "kurir",
+        "pengiriman"
+      ],
+      "pos_02": [
+        "gardu",
+        "stasiun",
+        "titik"
+      ]
+    },
+    "gelar": {
+      "gelar_01": [
+        "titel",
+        "predikat",
+        "julukan"
+      ],
+      "gelar_02": [
+        "selenggarakan",
+        "adakan",
+        "bentang"
+      ]
+    },
+    "pangkat": {
+      "pangkat_01": [
+        "jenjang",
+        "golongan",
+        "jabatan"
+      ],
+      "pangkat_02": [
+        "eksponen",
+        "kuadrat"
+      ]
+    },
+    "derajat": {
+      "derajat_01": [
+        "satuan",
+        "skala"
+      ],
+      "derajat_02": [
+        "martabat",
+        "harkat",
+        "kedudukan",
+        "taraf"
+      ]
+    },
+    "tim": {
+      "tim_01": [
+        "regu",
+        "kelompok",
+        "skuad"
+      ],
+      "tim_02": [
+        "kukus"
+      ]
+    },
+    "bekas": {
+      "bekas_01": [
+        "jejak",
+        "sisa",
+        "peninggalan"
+      ],
+      "bekas_02": [
+        "mantan",
+        "loakan",
+        "seken"
+      ]
+    },
+    "masa": {
+      "masa_01": [
+        "zaman",
+        "era",
+        "periode",
+        "kurun"
+      ],
+      "masa_02": [
+        "mustahil",
+        "masakan"
+      ]
+    },
+    "kala": {
+      "kala_01": [
+        "waktu",
+        "ketika",
+        "saat",
+        "masa"
+      ],
+      "kala_02": [
+        "kalajengking"
+      ]
+    },
+    "jalan": {
+      "jalan_01": [
+        "jalur",
+        "lintasan",
+        "akses",
+        "ruas"
+      ],
+      "jalan_02": [
+        "cara",
+        "solusi",
+        "upaya",
+        "metode"
+      ]
+    },
+    "mata": {
+      "mata_01": [
+        "penglihatan",
+        "netra",
+        "indera"
+      ],
+      "mata_02": [
+        "pusat",
+        "sumber",
+        "bidang"
+      ]
+    },
+    "tangan": {
+      "tangan_01": [
+        "lengan"
+      ],
+      "tangan_02": [
+        "kendali",
+        "kekuasaan",
+        "wewenang"
+      ]
+    },
+    "hati": {
+      "hati_01": [
+        "liver",
+        "hepar"
+      ],
+      "hati_02": [
+        "kalbu",
+        "batin",
+        "perasaan",
+        "nurani"
+      ]
+    },
+    "mulut": {
+      "mulut_01": [
+        "rongga"
+      ],
+      "mulut_02": [
+        "bukaan",
+        "muara",
+        "pintu",
+        "lubang"
+      ]
+    },
+    "badan": {
+      "badan_01": [
+        "tubuh",
+        "jasmani",
+        "raga"
+      ],
+      "badan_02": [
+        "lembaga",
+        "instansi",
+        "organisasi"
+      ]
+    },
+    "buah": {
+      "buah_01": [
+        "panenan"
+      ],
+      "buah_02": [
+        "hasil",
+        "dampak",
+        "karya"
+      ]
+    },
+    "cabang": {
+      "cabang_01": [
+        "dahan",
+        "ranting"
+      ],
+      "cabang_02": [
+        "bidang",
+        "divisi",
+        "perwakilan",
+        "bagian"
+      ]
+    },
+    "bintang": {
+      "bintang_01": [
+        "kartika"
+      ],
+      "bintang_02": [
+        "idola",
+        "selebritas",
+        "unggulan",
+        "ikon"
+      ]
+    },
+    "kunci": {
+      "kunci_01": [
+        "gembok",
+        "pembuka"
+      ],
+      "kunci_02": [
+        "penentu",
+        "inti",
+        "rahasia",
+        "faktor"
+      ]
     },
     "pasar": {
-      "pasar.1": ["pekan", "bazar", "pusat"],
-      "pasar.2": ["perdagangan", "niaga", "ekonomi"]
+      "pasar_01": [
+        "pekan",
+        "bazar"
+      ],
+      "pasar_02": [
+        "pangsa",
+        "permintaan",
+        "konsumen"
+      ]
+    },
+    "sumber": {
+      "sumber_01": [
+        "sendang",
+        "hulu"
+      ],
+      "sumber_02": [
+        "rujukan",
+        "asal",
+        "referensi",
+        "pangkal"
+      ]
+    },
+    "panas": {
+      "panas_01": [
+        "terik",
+        "gerah",
+        "hangat"
+      ],
+      "panas_02": [
+        "sengit",
+        "tegang",
+        "membara"
+      ]
+    },
+    "dingin": {
+      "dingin_01": [
+        "sejuk",
+        "beku"
+      ],
+      "dingin_02": [
+        "acuh",
+        "kaku",
+        "cuek",
+        "tenang"
+      ]
+    },
+    "keras": {
+      "keras_01": [
+        "padat",
+        "kokoh",
+        "kaku"
+      ],
+      "keras_02": [
+        "giat",
+        "tegas",
+        "nyaring",
+        "ketat"
+      ]
+    },
+    "halus": {
+      "halus_01": [
+        "lembut",
+        "licin",
+        "lumat"
+      ],
+      "halus_02": [
+        "sopan",
+        "santun",
+        "ramah"
+      ]
+    },
+    "terang": {
+      "terang_01": [
+        "cerah",
+        "bercahaya",
+        "silau"
+      ],
+      "terang_02": [
+        "jelas",
+        "nyata",
+        "gamblang",
+        "tegas"
+      ]
+    },
+    "gelap": {
+      "gelap_01": [
+        "kelam",
+        "pekat",
+        "suram",
+        "gulita"
+      ],
+      "gelap_02": [
+        "ilegal",
+        "liar",
+        "terlarang",
+        "rahasia"
+      ]
+    },
+    "manis": {
+      "manis_01": [
+        "legit"
+      ],
+      "manis_02": [
+        "elok",
+        "indah",
+        "menawan",
+        "ramah"
+      ]
+    },
+    "pahit": {
+      "pahit_01": [
+        "getir",
+        "kelat"
+      ],
+      "pahit_02": [
+        "pedih",
+        "pilu",
+        "getir",
+        "menyedihkan"
+      ]
+    },
+    "matang": {
+      "matang_01": [
+        "masak",
+        "ranum"
+      ],
+      "matang_02": [
+        "dewasa",
+        "mantap",
+        "terencana"
+      ]
+    },
+    "hangat": {
+      "hangat_01": [
+        "suam",
+        "panas"
+      ],
+      "hangat_02": [
+        "akrab",
+        "ramah",
+        "aktual",
+        "ramai"
+      ]
+    },
+    "cair": {
+      "cair_01": [
+        "encer",
+        "lumer",
+        "leleh"
+      ],
+      "cair_02": [
+        "terealisasi",
+        "santai",
+        "akrab"
+      ]
+    },
+    "beku": {
+      "beku_01": [
+        "padat",
+        "membeku",
+        "dingin"
+      ],
+      "beku_02": [
+        "terhenti",
+        "mandek",
+        "nonaktif",
+        "kaku"
+      ]
+    },
+    "jatuh": {
+      "jatuh_01": [
+        "terjatuh",
+        "roboh",
+        "meluncur"
+      ],
+      "jatuh_02": [
+        "merosot",
+        "tumbang",
+        "bertepatan"
+      ]
+    },
+    "naik": {
+      "naik_01": [
+        "mendaki",
+        "memanjat",
+        "menumpangi"
+      ],
+      "naik_02": [
+        "meningkat",
+        "melonjak",
+        "bertambah"
+      ]
+    },
+    "turun": {
+      "turun_01": [
+        "meluncur",
+        "keluar",
+        "jatuh"
+      ],
+      "turun_02": [
+        "menurun",
+        "merosot",
+        "menyusut",
+        "berkurang"
+      ]
+    },
+    "pecah": {
+      "pecah_01": [
+        "retak",
+        "hancur",
+        "belah"
+      ],
+      "pecah_02": [
+        "meletus",
+        "terbagi",
+        "buyar",
+        "terbelah"
+      ]
+    },
+    "putus": {
+      "putus_01": [
+        "terpotong",
+        "terlepas",
+        "patah"
+      ],
+      "putus_02": [
+        "terhenti",
+        "berakhir",
+        "terputus"
+      ]
+    },
+    "virus": {
+      "virus_01": [
+        "patogen",
+        "kuman",
+        "mikroba"
+      ],
+      "virus_02": [
+        "malware",
+        "trojan"
+      ]
     }
   }
 }

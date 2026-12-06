@@ -1,0 +1,56 @@
+[
+  {
+    "sentence": "Saya bisa menyelesaikan pekerjaan ini sebelum sore.",
+    "target": "bisa",
+    "target_index": 1,
+    "stanza_token": "bisa",
+    "stanza_upos": "AUX",
+    "expected_upos": "AUX",
+    "match": true
+  },
+  {
+    "sentence": "Saya mampu menyelesaikan pekerjaan ini sebelum sore.",
+    "target": "mampu",
+    "target_index": 1,
+    "stanza_token": "mampu",
+    "stanza_upos": "AUX",
+    "expected_upos": "AUX",
+    "match": true
+  },
+  {
+    "sentence": "Saya dapat menyelesaikan pekerjaan ini sebelum sore.",
+    "target": "dapat",
+    "target_index": 1,
+    "stanza_token": "dapat",
+    "stanza_upos": "AUX",
+    "expected_upos": "AUX",
+    "match": true
+  },
+  {
+    "sentence": "Ular kobra itu memiliki bisa yang sangat mematikan.",
+    "target": "bisa",
+    "target_index": 4,
+    "stanza_token": "bisa",
+    "stanza_upos": "AUX",
+    "expected_upos": "NOUN",
+    "match": false
+  },
+  {
+    "sentence": "Saya bisa lari cepat karena ular itu memiliki bisa.",
+    "target": "bisa",
+    "target_index": 1,
+    "stanza_token": "bisa",
+    "stanza_upos": "AUX",
+    "expected_upos": "AUX",
+    "match": true
+  },
+  {
+    "sentence": "Saya bisa lari cepat karena ular itu memiliki bisa.",
+    "target": "bisa",
+    "target_index": 8,
+    "stanza_token": "bisa",
+    "stanza_upos": "AUX",
+    "expected_upos": "NOUN",
+    "match": false
+  }
+]

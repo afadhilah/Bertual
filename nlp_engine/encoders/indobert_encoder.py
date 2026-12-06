@@ -2,7 +2,13 @@
 
 from __future__ import annotations
 
+import os
 from typing import Dict, List, Optional, Tuple
+
+# Ensure Hugging Face Transformers uses PyTorch only and never imports global TensorFlow
+os.environ.setdefault("USE_TF", "0")
+os.environ.setdefault("USE_TORCH", "1")
+os.environ.setdefault("TRANSFORMERS_NO_TF", "1")
 
 import numpy as np
 import torch

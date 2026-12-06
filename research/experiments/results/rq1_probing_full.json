@@ -1,0 +1,1867 @@
+{
+  "model_name": "indobenchmark/indobert-base-p1",
+  "dataset": "research\\dataset\\wsd\\bertual_wsd_silver.jsonl",
+  "n_sentences": 1805,
+  "strategies": {
+    "last": {
+      "summary": {
+        "homonym": {
+          "n_words": 60,
+          "mean_intra_cosine": 0.58,
+          "mean_inter_cosine": 0.3668,
+          "mean_margin": 0.2132,
+          "mean_linear_probe_acc": 0.9543,
+          "n_words_linear_eval": 59
+        },
+        "overall": {
+          "n_words": 100,
+          "mean_intra_cosine": 0.5808,
+          "mean_inter_cosine": 0.3864,
+          "mean_margin": 0.1944,
+          "mean_linear_probe_acc": 0.9311,
+          "n_words_linear_eval": 95
+        },
+        "polysemy": {
+          "n_words": 40,
+          "mean_intra_cosine": 0.5819,
+          "mean_inter_cosine": 0.4158,
+          "mean_margin": 0.1661,
+          "mean_linear_probe_acc": 0.8931,
+          "n_words_linear_eval": 36
+        }
+      },
+      "per_word": {
+        "akan": {
+          "category": "homonym",
+          "n": 19,
+          "n_senses": 2,
+          "intra_cosine": 0.4941,
+          "inter_cosine": 0.366,
+          "margin": 0.1281,
+          "linear_probe_acc": 1.0
+        },
+        "akar": {
+          "category": "polysemy",
+          "n": 14,
+          "n_senses": 2,
+          "intra_cosine": 0.5679,
+          "inter_cosine": 0.3829,
+          "margin": 0.185,
+          "linear_probe_acc": null
+        },
+        "aki": {
+          "category": "homonym",
+          "n": 7,
+          "n_senses": 2,
+          "intra_cosine": 0.5861,
+          "inter_cosine": 0.3276,
+          "margin": 0.2585,
+          "linear_probe_acc": 1.0
+        },
+        "apel": {
+          "category": "homonym",
+          "n": 19,
+          "n_senses": 2,
+          "intra_cosine": 0.6456,
+          "inter_cosine": 0.3738,
+          "margin": 0.2718,
+          "linear_probe_acc": 1.0
+        },
+        "asam": {
+          "category": "homonym",
+          "n": 22,
+          "n_senses": 2,
+          "intra_cosine": 0.5931,
+          "inter_cosine": 0.5179,
+          "margin": 0.0752,
+          "linear_probe_acc": 0.9091
+        },
+        "badan": {
+          "category": "polysemy",
+          "n": 22,
+          "n_senses": 2,
+          "intra_cosine": 0.6213,
+          "inter_cosine": 0.3308,
+          "margin": 0.2905,
+          "linear_probe_acc": 1.0
+        },
+        "bagi": {
+          "category": "homonym",
+          "n": 18,
+          "n_senses": 2,
+          "intra_cosine": 0.4695,
+          "inter_cosine": 0.3429,
+          "margin": 0.1266,
+          "linear_probe_acc": 0.9444
+        },
+        "baku": {
+          "category": "homonym",
+          "n": 20,
+          "n_senses": 2,
+          "intra_cosine": 0.5173,
+          "inter_cosine": 0.2955,
+          "margin": 0.2218,
+          "linear_probe_acc": 1.0
+        },
+        "ban": {
+          "category": "homonym",
+          "n": 16,
+          "n_senses": 2,
+          "intra_cosine": 0.6999,
+          "inter_cosine": 0.5503,
+          "margin": 0.1496,
+          "linear_probe_acc": 0.8111
+        },
+        "bandar": {
+          "category": "polysemy",
+          "n": 33,
+          "n_senses": 2,
+          "intra_cosine": 0.7914,
+          "inter_cosine": 0.3996,
+          "margin": 0.3918,
+          "linear_probe_acc": 1.0
+        },
+        "bangun": {
+          "category": "homonym",
+          "n": 9,
+          "n_senses": 2,
+          "intra_cosine": 0.6979,
+          "inter_cosine": 0.3611,
+          "margin": 0.3367,
+          "linear_probe_acc": 1.0
+        },
+        "baru": {
+          "category": "homonym",
+          "n": 16,
+          "n_senses": 2,
+          "intra_cosine": 0.4786,
+          "inter_cosine": 0.342,
+          "margin": 0.1366,
+          "linear_probe_acc": 0.875
+        },
+        "bebek": {
+          "category": "homonym",
+          "n": 21,
+          "n_senses": 2,
+          "intra_cosine": 0.6574,
+          "inter_cosine": 0.5276,
+          "margin": 0.1298,
+          "linear_probe_acc": 1.0
+        },
+        "bekas": {
+          "category": "homonym",
+          "n": 16,
+          "n_senses": 2,
+          "intra_cosine": 0.492,
+          "inter_cosine": 0.4338,
+          "margin": 0.0583,
+          "linear_probe_acc": 0.875
+        },
+        "beku": {
+          "category": "polysemy",
+          "n": 21,
+          "n_senses": 2,
+          "intra_cosine": 0.5832,
+          "inter_cosine": 0.3238,
+          "margin": 0.2594,
+          "linear_probe_acc": 0.8571
+        },
+        "berat": {
+          "category": "polysemy",
+          "n": 17,
+          "n_senses": 2,
+          "intra_cosine": 0.4859,
+          "inter_cosine": 0.3797,
+          "margin": 0.1062,
+          "linear_probe_acc": 0.8667
+        },
+        "beruang": {
+          "category": "homonym",
+          "n": 27,
+          "n_senses": 2,
+          "intra_cosine": 0.6513,
+          "inter_cosine": 0.2388,
+          "margin": 0.4125,
+          "linear_probe_acc": 1.0
+        },
+        "bintang": {
+          "category": "polysemy",
+          "n": 16,
+          "n_senses": 2,
+          "intra_cosine": 0.6501,
+          "inter_cosine": 0.3812,
+          "margin": 0.2689,
+          "linear_probe_acc": 0.875
+        },
+        "bisa": {
+          "category": "homonym",
+          "n": 17,
+          "n_senses": 2,
+          "intra_cosine": 0.5143,
+          "inter_cosine": 0.3366,
+          "margin": 0.1777,
+          "linear_probe_acc": 1.0
+        },
+        "buah": {
+          "category": "polysemy",
+          "n": 20,
+          "n_senses": 2,
+          "intra_cosine": 0.5612,
+          "inter_cosine": 0.3591,
+          "margin": 0.2022,
+          "linear_probe_acc": 1.0
+        },
+        "buat": {
+          "category": "homonym",
+          "n": 5,
+          "n_senses": 2,
+          "intra_cosine": 0.4732,
+          "inter_cosine": 0.2977,
+          "margin": 0.1754,
+          "linear_probe_acc": 0.5833
+        },
+        "buku": {
+          "category": "homonym",
+          "n": 30,
+          "n_senses": 2,
+          "intra_cosine": 0.609,
+          "inter_cosine": 0.3577,
+          "margin": 0.2512,
+          "linear_probe_acc": null
+        },
+        "bulan": {
+          "category": "homonym",
+          "n": 29,
+          "n_senses": 2,
+          "intra_cosine": 0.642,
+          "inter_cosine": 0.5161,
+          "margin": 0.1259,
+          "linear_probe_acc": 0.9333
+        },
+        "bunga": {
+          "category": "polysemy",
+          "n": 30,
+          "n_senses": 2,
+          "intra_cosine": 0.6088,
+          "inter_cosine": 0.422,
+          "margin": 0.1868,
+          "linear_probe_acc": 1.0
+        },
+        "cabang": {
+          "category": "polysemy",
+          "n": 18,
+          "n_senses": 2,
+          "intra_cosine": 0.5637,
+          "inter_cosine": 0.3861,
+          "margin": 0.1776,
+          "linear_probe_acc": 0.9444
+        },
+        "cair": {
+          "category": "polysemy",
+          "n": 20,
+          "n_senses": 2,
+          "intra_cosine": 0.6532,
+          "inter_cosine": 0.3956,
+          "margin": 0.2577,
+          "linear_probe_acc": 0.9524
+        },
+        "dalam": {
+          "category": "homonym",
+          "n": 25,
+          "n_senses": 2,
+          "intra_cosine": 0.4751,
+          "inter_cosine": 0.3001,
+          "margin": 0.1749,
+          "linear_probe_acc": 0.9583
+        },
+        "dara": {
+          "category": "homonym",
+          "n": 6,
+          "n_senses": 2,
+          "intra_cosine": 0.6434,
+          "inter_cosine": 0.4628,
+          "margin": 0.1806,
+          "linear_probe_acc": 1.0
+        },
+        "derajat": {
+          "category": "homonym",
+          "n": 12,
+          "n_senses": 2,
+          "intra_cosine": 0.6164,
+          "inter_cosine": 0.5217,
+          "margin": 0.0948,
+          "linear_probe_acc": 0.9167
+        },
+        "dingin": {
+          "category": "polysemy",
+          "n": 22,
+          "n_senses": 2,
+          "intra_cosine": 0.5884,
+          "inter_cosine": 0.4829,
+          "margin": 0.1055,
+          "linear_probe_acc": 0.9091
+        },
+        "gas": {
+          "category": "homonym",
+          "n": 24,
+          "n_senses": 2,
+          "intra_cosine": 0.6037,
+          "inter_cosine": 0.4767,
+          "margin": 0.1269,
+          "linear_probe_acc": 1.0
+        },
+        "gelap": {
+          "category": "polysemy",
+          "n": 18,
+          "n_senses": 2,
+          "intra_cosine": 0.5471,
+          "inter_cosine": 0.5253,
+          "margin": 0.0217,
+          "linear_probe_acc": 0.6167
+        },
+        "gelar": {
+          "category": "homonym",
+          "n": 25,
+          "n_senses": 2,
+          "intra_cosine": 0.5404,
+          "inter_cosine": 0.3077,
+          "margin": 0.2327,
+          "linear_probe_acc": 0.9583
+        },
+        "genting": {
+          "category": "homonym",
+          "n": 8,
+          "n_senses": 2,
+          "intra_cosine": 0.5211,
+          "inter_cosine": 0.3575,
+          "margin": 0.1636,
+          "linear_probe_acc": 0.875
+        },
+        "gugur": {
+          "category": "homonym",
+          "n": 19,
+          "n_senses": 2,
+          "intra_cosine": 0.6471,
+          "inter_cosine": 0.4706,
+          "margin": 0.1765,
+          "linear_probe_acc": 0.95
+        },
+        "hak": {
+          "category": "homonym",
+          "n": 30,
+          "n_senses": 2,
+          "intra_cosine": 0.6186,
+          "inter_cosine": 0.3453,
+          "margin": 0.2734,
+          "linear_probe_acc": 1.0
+        },
+        "halus": {
+          "category": "polysemy",
+          "n": 8,
+          "n_senses": 2,
+          "intra_cosine": 0.501,
+          "inter_cosine": 0.4736,
+          "margin": 0.0274,
+          "linear_probe_acc": 0.75
+        },
+        "hangat": {
+          "category": "polysemy",
+          "n": 17,
+          "n_senses": 2,
+          "intra_cosine": 0.576,
+          "inter_cosine": 0.4742,
+          "margin": 0.1018,
+          "linear_probe_acc": 0.8889
+        },
+        "hati": {
+          "category": "polysemy",
+          "n": 17,
+          "n_senses": 2,
+          "intra_cosine": 0.6579,
+          "inter_cosine": 0.5229,
+          "margin": 0.135,
+          "linear_probe_acc": 1.0
+        },
+        "jalan": {
+          "category": "polysemy",
+          "n": 24,
+          "n_senses": 2,
+          "intra_cosine": 0.6997,
+          "inter_cosine": 0.3744,
+          "margin": 0.3253,
+          "linear_probe_acc": 1.0
+        },
+        "jam": {
+          "category": "homonym",
+          "n": 24,
+          "n_senses": 2,
+          "intra_cosine": 0.6088,
+          "inter_cosine": 0.4191,
+          "margin": 0.1897,
+          "linear_probe_acc": 0.88
+        },
+        "jarak": {
+          "category": "homonym",
+          "n": 30,
+          "n_senses": 2,
+          "intra_cosine": 0.478,
+          "inter_cosine": 0.4058,
+          "margin": 0.0721,
+          "linear_probe_acc": 0.9667
+        },
+        "jatuh": {
+          "category": "polysemy",
+          "n": 15,
+          "n_senses": 2,
+          "intra_cosine": 0.4576,
+          "inter_cosine": 0.4034,
+          "margin": 0.0542,
+          "linear_probe_acc": 0.8667
+        },
+        "kabur": {
+          "category": "homonym",
+          "n": 14,
+          "n_senses": 2,
+          "intra_cosine": 0.5015,
+          "inter_cosine": 0.3647,
+          "margin": 0.1368,
+          "linear_probe_acc": 0.9333
+        },
+        "kaca": {
+          "category": "homonym",
+          "n": 25,
+          "n_senses": 2,
+          "intra_cosine": 0.5128,
+          "inter_cosine": 0.2666,
+          "margin": 0.2462,
+          "linear_probe_acc": 0.9583
+        },
+        "kaki": {
+          "category": "polysemy",
+          "n": 20,
+          "n_senses": 2,
+          "intra_cosine": 0.5129,
+          "inter_cosine": 0.4457,
+          "margin": 0.0671,
+          "linear_probe_acc": 0.8
+        },
+        "kala": {
+          "category": "homonym",
+          "n": 15,
+          "n_senses": 2,
+          "intra_cosine": 0.6127,
+          "inter_cosine": 0.3347,
+          "margin": 0.278,
+          "linear_probe_acc": 0.9333
+        },
+        "kali": {
+          "category": "homonym",
+          "n": 19,
+          "n_senses": 2,
+          "intra_cosine": 0.5182,
+          "inter_cosine": 0.3628,
+          "margin": 0.1554,
+          "linear_probe_acc": 0.9444
+        },
+        "kapal": {
+          "category": "homonym",
+          "n": 25,
+          "n_senses": 2,
+          "intra_cosine": 0.6848,
+          "inter_cosine": 0.1957,
+          "margin": 0.4891,
+          "linear_probe_acc": 1.0
+        },
+        "karang": {
+          "category": "homonym",
+          "n": 27,
+          "n_senses": 2,
+          "intra_cosine": 0.5878,
+          "inter_cosine": 0.1938,
+          "margin": 0.394,
+          "linear_probe_acc": 1.0
+        },
+        "kembang": {
+          "category": "homonym",
+          "n": 6,
+          "n_senses": 2,
+          "intra_cosine": 0.5129,
+          "inter_cosine": 0.2931,
+          "margin": 0.2198,
+          "linear_probe_acc": 0.8333
+        },
+        "kepala": {
+          "category": "polysemy",
+          "n": 10,
+          "n_senses": 2,
+          "intra_cosine": 0.6501,
+          "inter_cosine": 0.3422,
+          "margin": 0.3079,
+          "linear_probe_acc": 1.0
+        },
+        "keras": {
+          "category": "polysemy",
+          "n": 19,
+          "n_senses": 2,
+          "intra_cosine": 0.5383,
+          "inter_cosine": 0.3772,
+          "margin": 0.1611,
+          "linear_probe_acc": 0.8944
+        },
+        "koma": {
+          "category": "homonym",
+          "n": 13,
+          "n_senses": 2,
+          "intra_cosine": 0.6524,
+          "inter_cosine": 0.4296,
+          "margin": 0.2228,
+          "linear_probe_acc": 1.0
+        },
+        "kunci": {
+          "category": "polysemy",
+          "n": 12,
+          "n_senses": 2,
+          "intra_cosine": 0.5817,
+          "inter_cosine": 0.3699,
+          "margin": 0.2118,
+          "linear_probe_acc": 0.9333
+        },
+        "lama": {
+          "category": "homonym",
+          "n": 9,
+          "n_senses": 2,
+          "intra_cosine": 0.4562,
+          "inter_cosine": 0.3487,
+          "margin": 0.1074,
+          "linear_probe_acc": 1.0
+        },
+        "lewat": {
+          "category": "homonym",
+          "n": 9,
+          "n_senses": 2,
+          "intra_cosine": 0.5299,
+          "inter_cosine": 0.337,
+          "margin": 0.1929,
+          "linear_probe_acc": 1.0
+        },
+        "manis": {
+          "category": "polysemy",
+          "n": 22,
+          "n_senses": 2,
+          "intra_cosine": 0.5745,
+          "inter_cosine": 0.4161,
+          "margin": 0.1584,
+          "linear_probe_acc": 0.9091
+        },
+        "masa": {
+          "category": "homonym",
+          "n": 24,
+          "n_senses": 2,
+          "intra_cosine": 0.48,
+          "inter_cosine": 0.2843,
+          "margin": 0.1958,
+          "linear_probe_acc": 1.0
+        },
+        "massa": {
+          "category": "homonym",
+          "n": 21,
+          "n_senses": 2,
+          "intra_cosine": 0.6262,
+          "inter_cosine": 0.376,
+          "margin": 0.2502,
+          "linear_probe_acc": 1.0
+        },
+        "mata": {
+          "category": "polysemy",
+          "n": 21,
+          "n_senses": 2,
+          "intra_cosine": 0.563,
+          "inter_cosine": 0.3832,
+          "margin": 0.1798,
+          "linear_probe_acc": 0.95
+        },
+        "matang": {
+          "category": "polysemy",
+          "n": 16,
+          "n_senses": 2,
+          "intra_cosine": 0.5624,
+          "inter_cosine": 0.4161,
+          "margin": 0.1463,
+          "linear_probe_acc": 0.7444
+        },
+        "membaca": {
+          "category": "polysemy",
+          "n": 12,
+          "n_senses": 2,
+          "intra_cosine": 0.6068,
+          "inter_cosine": 0.4706,
+          "margin": 0.1362,
+          "linear_probe_acc": null
+        },
+        "mental": {
+          "category": "homonym",
+          "n": 38,
+          "n_senses": 2,
+          "intra_cosine": 0.6234,
+          "inter_cosine": 0.1451,
+          "margin": 0.4783,
+          "linear_probe_acc": 1.0
+        },
+        "mulut": {
+          "category": "polysemy",
+          "n": 25,
+          "n_senses": 2,
+          "intra_cosine": 0.5766,
+          "inter_cosine": 0.4104,
+          "margin": 0.1662,
+          "linear_probe_acc": 1.0
+        },
+        "naik": {
+          "category": "polysemy",
+          "n": 7,
+          "n_senses": 2,
+          "intra_cosine": 0.5866,
+          "inter_cosine": 0.387,
+          "margin": 0.1995,
+          "linear_probe_acc": 1.0
+        },
+        "pacar": {
+          "category": "homonym",
+          "n": 6,
+          "n_senses": 2,
+          "intra_cosine": 0.571,
+          "inter_cosine": 0.3455,
+          "margin": 0.2255,
+          "linear_probe_acc": 0.8333
+        },
+        "pahit": {
+          "category": "polysemy",
+          "n": 15,
+          "n_senses": 2,
+          "intra_cosine": 0.543,
+          "inter_cosine": 0.4496,
+          "margin": 0.0934,
+          "linear_probe_acc": 0.8
+        },
+        "paku": {
+          "category": "homonym",
+          "n": 21,
+          "n_senses": 2,
+          "intra_cosine": 0.6703,
+          "inter_cosine": 0.5512,
+          "margin": 0.1191,
+          "linear_probe_acc": 1.0
+        },
+        "panas": {
+          "category": "polysemy",
+          "n": 21,
+          "n_senses": 2,
+          "intra_cosine": 0.5752,
+          "inter_cosine": 0.3913,
+          "margin": 0.1838,
+          "linear_probe_acc": 0.9045
+        },
+        "pangkat": {
+          "category": "homonym",
+          "n": 22,
+          "n_senses": 2,
+          "intra_cosine": 0.671,
+          "inter_cosine": 0.4198,
+          "margin": 0.2511,
+          "linear_probe_acc": 1.0
+        },
+        "pasar": {
+          "category": "polysemy",
+          "n": 22,
+          "n_senses": 2,
+          "intra_cosine": 0.679,
+          "inter_cosine": 0.4854,
+          "margin": 0.1935,
+          "linear_probe_acc": 0.95
+        },
+        "pecah": {
+          "category": "polysemy",
+          "n": 8,
+          "n_senses": 2,
+          "intra_cosine": 0.4956,
+          "inter_cosine": 0.4394,
+          "margin": 0.0561,
+          "linear_probe_acc": 0.6111
+        },
+        "peluru": {
+          "category": "homonym",
+          "n": 24,
+          "n_senses": 2,
+          "intra_cosine": 0.6811,
+          "inter_cosine": 0.4778,
+          "margin": 0.2033,
+          "linear_probe_acc": 0.9583
+        },
+        "perak": {
+          "category": "homonym",
+          "n": 17,
+          "n_senses": 2,
+          "intra_cosine": 0.5295,
+          "inter_cosine": 0.3838,
+          "margin": 0.1458,
+          "linear_probe_acc": 1.0
+        },
+        "pesan": {
+          "category": "polysemy",
+          "n": 26,
+          "n_senses": 2,
+          "intra_cosine": 0.537,
+          "inter_cosine": 0.5082,
+          "margin": 0.0289,
+          "linear_probe_acc": null
+        },
+        "pinang": {
+          "category": "homonym",
+          "n": 14,
+          "n_senses": 2,
+          "intra_cosine": 0.6167,
+          "inter_cosine": 0.1824,
+          "margin": 0.4343,
+          "linear_probe_acc": 1.0
+        },
+        "pos": {
+          "category": "homonym",
+          "n": 19,
+          "n_senses": 2,
+          "intra_cosine": 0.5826,
+          "inter_cosine": 0.4326,
+          "margin": 0.1499,
+          "linear_probe_acc": 1.0
+        },
+        "pukul": {
+          "category": "homonym",
+          "n": 22,
+          "n_senses": 2,
+          "intra_cosine": 0.6389,
+          "inter_cosine": 0.3237,
+          "margin": 0.3152,
+          "linear_probe_acc": 0.91
+        },
+        "putus": {
+          "category": "polysemy",
+          "n": 6,
+          "n_senses": 2,
+          "intra_cosine": 0.5244,
+          "inter_cosine": 0.4067,
+          "margin": 0.1177,
+          "linear_probe_acc": 1.0
+        },
+        "rapat": {
+          "category": "homonym",
+          "n": 16,
+          "n_senses": 2,
+          "intra_cosine": 0.6052,
+          "inter_cosine": 0.3135,
+          "margin": 0.2917,
+          "linear_probe_acc": 0.9333
+        },
+        "salam": {
+          "category": "homonym",
+          "n": 16,
+          "n_senses": 2,
+          "intra_cosine": 0.5313,
+          "inter_cosine": 0.3928,
+          "margin": 0.1386,
+          "linear_probe_acc": 0.9333
+        },
+        "sampai": {
+          "category": "homonym",
+          "n": 12,
+          "n_senses": 2,
+          "intra_cosine": 0.4695,
+          "inter_cosine": 0.3138,
+          "margin": 0.1557,
+          "linear_probe_acc": 1.0
+        },
+        "sari": {
+          "category": "homonym",
+          "n": 15,
+          "n_senses": 2,
+          "intra_cosine": 0.5052,
+          "inter_cosine": 0.3739,
+          "margin": 0.1313,
+          "linear_probe_acc": 1.0
+        },
+        "sedang": {
+          "category": "homonym",
+          "n": 14,
+          "n_senses": 2,
+          "intra_cosine": 0.5634,
+          "inter_cosine": 0.3382,
+          "margin": 0.2252,
+          "linear_probe_acc": 1.0
+        },
+        "sel": {
+          "category": "homonym",
+          "n": 24,
+          "n_senses": 2,
+          "intra_cosine": 0.5832,
+          "inter_cosine": 0.3849,
+          "margin": 0.1983,
+          "linear_probe_acc": 1.0
+        },
+        "selang": {
+          "category": "homonym",
+          "n": 6,
+          "n_senses": 2,
+          "intra_cosine": 0.4825,
+          "inter_cosine": 0.4081,
+          "margin": 0.0745,
+          "linear_probe_acc": 0.8333
+        },
+        "semi": {
+          "category": "homonym",
+          "n": 11,
+          "n_senses": 2,
+          "intra_cosine": 0.7238,
+          "inter_cosine": 0.4421,
+          "margin": 0.2818,
+          "linear_probe_acc": 1.0
+        },
+        "seri": {
+          "category": "homonym",
+          "n": 25,
+          "n_senses": 2,
+          "intra_cosine": 0.6525,
+          "inter_cosine": 0.3406,
+          "margin": 0.3119,
+          "linear_probe_acc": 1.0
+        },
+        "sumber": {
+          "category": "polysemy",
+          "n": 22,
+          "n_senses": 2,
+          "intra_cosine": 0.4525,
+          "inter_cosine": 0.4015,
+          "margin": 0.051,
+          "linear_probe_acc": 0.9
+        },
+        "tahu": {
+          "category": "homonym",
+          "n": 27,
+          "n_senses": 2,
+          "intra_cosine": 0.7052,
+          "inter_cosine": 0.3664,
+          "margin": 0.3388,
+          "linear_probe_acc": 0.96
+        },
+        "tajam": {
+          "category": "polysemy",
+          "n": 15,
+          "n_senses": 2,
+          "intra_cosine": 0.5411,
+          "inter_cosine": 0.4819,
+          "margin": 0.0592,
+          "linear_probe_acc": 0.8542
+        },
+        "tangan": {
+          "category": "polysemy",
+          "n": 17,
+          "n_senses": 2,
+          "intra_cosine": 0.5807,
+          "inter_cosine": 0.3337,
+          "margin": 0.247,
+          "linear_probe_acc": 1.0
+        },
+        "tawar": {
+          "category": "homonym",
+          "n": 24,
+          "n_senses": 2,
+          "intra_cosine": 0.6623,
+          "inter_cosine": 0.3596,
+          "margin": 0.3027,
+          "linear_probe_acc": 0.9583
+        },
+        "terang": {
+          "category": "polysemy",
+          "n": 7,
+          "n_senses": 2,
+          "intra_cosine": 0.7077,
+          "inter_cosine": 0.4122,
+          "margin": 0.2955,
+          "linear_probe_acc": 0.7083
+        },
+        "teras": {
+          "category": "polysemy",
+          "n": 5,
+          "n_senses": 2,
+          "intra_cosine": 0.6765,
+          "inter_cosine": 0.2688,
+          "margin": 0.4077,
+          "linear_probe_acc": null
+        },
+        "tim": {
+          "category": "homonym",
+          "n": 24,
+          "n_senses": 2,
+          "intra_cosine": 0.5423,
+          "inter_cosine": 0.2652,
+          "margin": 0.277,
+          "linear_probe_acc": 1.0
+        },
+        "titik": {
+          "category": "homonym",
+          "n": 19,
+          "n_senses": 2,
+          "intra_cosine": 0.54,
+          "inter_cosine": 0.4062,
+          "margin": 0.1339,
+          "linear_probe_acc": 0.9444
+        },
+        "turun": {
+          "category": "polysemy",
+          "n": 6,
+          "n_senses": 2,
+          "intra_cosine": 0.4782,
+          "inter_cosine": 0.4476,
+          "margin": 0.0306,
+          "linear_probe_acc": 0.6667
+        },
+        "virus": {
+          "category": "polysemy",
+          "n": 22,
+          "n_senses": 2,
+          "intra_cosine": 0.6193,
+          "inter_cosine": 0.5708,
+          "margin": 0.0485,
+          "linear_probe_acc": 1.0
+        }
+      }
+    },
+    "last4_avg": {
+      "summary": {
+        "homonym": {
+          "n_words": 60,
+          "mean_intra_cosine": 0.5972,
+          "mean_inter_cosine": 0.3838,
+          "mean_margin": 0.2133,
+          "mean_linear_probe_acc": 0.9483,
+          "n_words_linear_eval": 59
+        },
+        "overall": {
+          "n_words": 100,
+          "mean_intra_cosine": 0.5993,
+          "mean_inter_cosine": 0.406,
+          "mean_margin": 0.1933,
+          "mean_linear_probe_acc": 0.9314,
+          "n_words_linear_eval": 95
+        },
+        "polysemy": {
+          "n_words": 40,
+          "mean_intra_cosine": 0.6026,
+          "mean_inter_cosine": 0.4391,
+          "mean_margin": 0.1634,
+          "mean_linear_probe_acc": 0.9036,
+          "n_words_linear_eval": 36
+        }
+      },
+      "per_word": {
+        "akan": {
+          "category": "homonym",
+          "n": 19,
+          "n_senses": 2,
+          "intra_cosine": 0.514,
+          "inter_cosine": 0.3459,
+          "margin": 0.1681,
+          "linear_probe_acc": 1.0
+        },
+        "akar": {
+          "category": "polysemy",
+          "n": 14,
+          "n_senses": 2,
+          "intra_cosine": 0.5845,
+          "inter_cosine": 0.4011,
+          "margin": 0.1833,
+          "linear_probe_acc": null
+        },
+        "aki": {
+          "category": "homonym",
+          "n": 7,
+          "n_senses": 2,
+          "intra_cosine": 0.6036,
+          "inter_cosine": 0.3527,
+          "margin": 0.2509,
+          "linear_probe_acc": 1.0
+        },
+        "apel": {
+          "category": "homonym",
+          "n": 19,
+          "n_senses": 2,
+          "intra_cosine": 0.6575,
+          "inter_cosine": 0.4013,
+          "margin": 0.2561,
+          "linear_probe_acc": 1.0
+        },
+        "asam": {
+          "category": "homonym",
+          "n": 22,
+          "n_senses": 2,
+          "intra_cosine": 0.6072,
+          "inter_cosine": 0.5497,
+          "margin": 0.0576,
+          "linear_probe_acc": 0.9091
+        },
+        "badan": {
+          "category": "polysemy",
+          "n": 22,
+          "n_senses": 2,
+          "intra_cosine": 0.6461,
+          "inter_cosine": 0.3083,
+          "margin": 0.3378,
+          "linear_probe_acc": 1.0
+        },
+        "bagi": {
+          "category": "homonym",
+          "n": 18,
+          "n_senses": 2,
+          "intra_cosine": 0.4842,
+          "inter_cosine": 0.3397,
+          "margin": 0.1445,
+          "linear_probe_acc": 0.9444
+        },
+        "baku": {
+          "category": "homonym",
+          "n": 20,
+          "n_senses": 2,
+          "intra_cosine": 0.5376,
+          "inter_cosine": 0.2969,
+          "margin": 0.2407,
+          "linear_probe_acc": 1.0
+        },
+        "ban": {
+          "category": "homonym",
+          "n": 16,
+          "n_senses": 2,
+          "intra_cosine": 0.7259,
+          "inter_cosine": 0.5943,
+          "margin": 0.1317,
+          "linear_probe_acc": 0.8111
+        },
+        "bandar": {
+          "category": "polysemy",
+          "n": 33,
+          "n_senses": 2,
+          "intra_cosine": 0.807,
+          "inter_cosine": 0.4484,
+          "margin": 0.3586,
+          "linear_probe_acc": 1.0
+        },
+        "bangun": {
+          "category": "homonym",
+          "n": 9,
+          "n_senses": 2,
+          "intra_cosine": 0.6968,
+          "inter_cosine": 0.3801,
+          "margin": 0.3166,
+          "linear_probe_acc": 1.0
+        },
+        "baru": {
+          "category": "homonym",
+          "n": 16,
+          "n_senses": 2,
+          "intra_cosine": 0.5146,
+          "inter_cosine": 0.3416,
+          "margin": 0.173,
+          "linear_probe_acc": 0.875
+        },
+        "bebek": {
+          "category": "homonym",
+          "n": 21,
+          "n_senses": 2,
+          "intra_cosine": 0.6734,
+          "inter_cosine": 0.551,
+          "margin": 0.1224,
+          "linear_probe_acc": 1.0
+        },
+        "bekas": {
+          "category": "homonym",
+          "n": 16,
+          "n_senses": 2,
+          "intra_cosine": 0.5223,
+          "inter_cosine": 0.4539,
+          "margin": 0.0684,
+          "linear_probe_acc": 0.875
+        },
+        "beku": {
+          "category": "polysemy",
+          "n": 21,
+          "n_senses": 2,
+          "intra_cosine": 0.6168,
+          "inter_cosine": 0.361,
+          "margin": 0.2558,
+          "linear_probe_acc": 0.8571
+        },
+        "berat": {
+          "category": "polysemy",
+          "n": 17,
+          "n_senses": 2,
+          "intra_cosine": 0.5155,
+          "inter_cosine": 0.4165,
+          "margin": 0.0989,
+          "linear_probe_acc": 0.8667
+        },
+        "beruang": {
+          "category": "homonym",
+          "n": 27,
+          "n_senses": 2,
+          "intra_cosine": 0.6576,
+          "inter_cosine": 0.2466,
+          "margin": 0.411,
+          "linear_probe_acc": 1.0
+        },
+        "bintang": {
+          "category": "polysemy",
+          "n": 16,
+          "n_senses": 2,
+          "intra_cosine": 0.6388,
+          "inter_cosine": 0.4075,
+          "margin": 0.2312,
+          "linear_probe_acc": 0.875
+        },
+        "bisa": {
+          "category": "homonym",
+          "n": 17,
+          "n_senses": 2,
+          "intra_cosine": 0.5183,
+          "inter_cosine": 0.3289,
+          "margin": 0.1893,
+          "linear_probe_acc": 1.0
+        },
+        "buah": {
+          "category": "polysemy",
+          "n": 20,
+          "n_senses": 2,
+          "intra_cosine": 0.583,
+          "inter_cosine": 0.3731,
+          "margin": 0.2099,
+          "linear_probe_acc": 1.0
+        },
+        "buat": {
+          "category": "homonym",
+          "n": 5,
+          "n_senses": 2,
+          "intra_cosine": 0.5009,
+          "inter_cosine": 0.2928,
+          "margin": 0.2081,
+          "linear_probe_acc": 0.5833
+        },
+        "buku": {
+          "category": "homonym",
+          "n": 30,
+          "n_senses": 2,
+          "intra_cosine": 0.6346,
+          "inter_cosine": 0.3925,
+          "margin": 0.242,
+          "linear_probe_acc": null
+        },
+        "bulan": {
+          "category": "homonym",
+          "n": 29,
+          "n_senses": 2,
+          "intra_cosine": 0.6461,
+          "inter_cosine": 0.5194,
+          "margin": 0.1267,
+          "linear_probe_acc": 0.86
+        },
+        "bunga": {
+          "category": "polysemy",
+          "n": 30,
+          "n_senses": 2,
+          "intra_cosine": 0.6218,
+          "inter_cosine": 0.4314,
+          "margin": 0.1904,
+          "linear_probe_acc": 1.0
+        },
+        "cabang": {
+          "category": "polysemy",
+          "n": 18,
+          "n_senses": 2,
+          "intra_cosine": 0.584,
+          "inter_cosine": 0.4017,
+          "margin": 0.1823,
+          "linear_probe_acc": 0.9444
+        },
+        "cair": {
+          "category": "polysemy",
+          "n": 20,
+          "n_senses": 2,
+          "intra_cosine": 0.6672,
+          "inter_cosine": 0.4191,
+          "margin": 0.248,
+          "linear_probe_acc": 0.9524
+        },
+        "dalam": {
+          "category": "homonym",
+          "n": 25,
+          "n_senses": 2,
+          "intra_cosine": 0.479,
+          "inter_cosine": 0.2759,
+          "margin": 0.2031,
+          "linear_probe_acc": 0.9583
+        },
+        "dara": {
+          "category": "homonym",
+          "n": 6,
+          "n_senses": 2,
+          "intra_cosine": 0.6578,
+          "inter_cosine": 0.4889,
+          "margin": 0.1689,
+          "linear_probe_acc": 1.0
+        },
+        "derajat": {
+          "category": "homonym",
+          "n": 12,
+          "n_senses": 2,
+          "intra_cosine": 0.6042,
+          "inter_cosine": 0.5341,
+          "margin": 0.0701,
+          "linear_probe_acc": 0.8333
+        },
+        "dingin": {
+          "category": "polysemy",
+          "n": 22,
+          "n_senses": 2,
+          "intra_cosine": 0.6147,
+          "inter_cosine": 0.5247,
+          "margin": 0.0901,
+          "linear_probe_acc": 0.9091
+        },
+        "gas": {
+          "category": "homonym",
+          "n": 24,
+          "n_senses": 2,
+          "intra_cosine": 0.6174,
+          "inter_cosine": 0.5139,
+          "margin": 0.1034,
+          "linear_probe_acc": 1.0
+        },
+        "gelap": {
+          "category": "polysemy",
+          "n": 18,
+          "n_senses": 2,
+          "intra_cosine": 0.5795,
+          "inter_cosine": 0.558,
+          "margin": 0.0215,
+          "linear_probe_acc": 0.6667
+        },
+        "gelar": {
+          "category": "homonym",
+          "n": 25,
+          "n_senses": 2,
+          "intra_cosine": 0.5719,
+          "inter_cosine": 0.337,
+          "margin": 0.2349,
+          "linear_probe_acc": 0.9583
+        },
+        "genting": {
+          "category": "homonym",
+          "n": 8,
+          "n_senses": 2,
+          "intra_cosine": 0.5351,
+          "inter_cosine": 0.3779,
+          "margin": 0.1572,
+          "linear_probe_acc": 0.875
+        },
+        "gugur": {
+          "category": "homonym",
+          "n": 19,
+          "n_senses": 2,
+          "intra_cosine": 0.6714,
+          "inter_cosine": 0.5015,
+          "margin": 0.1698,
+          "linear_probe_acc": 0.95
+        },
+        "hak": {
+          "category": "homonym",
+          "n": 30,
+          "n_senses": 2,
+          "intra_cosine": 0.633,
+          "inter_cosine": 0.3617,
+          "margin": 0.2713,
+          "linear_probe_acc": 0.9667
+        },
+        "halus": {
+          "category": "polysemy",
+          "n": 8,
+          "n_senses": 2,
+          "intra_cosine": 0.524,
+          "inter_cosine": 0.5059,
+          "margin": 0.0181,
+          "linear_probe_acc": 0.75
+        },
+        "hangat": {
+          "category": "polysemy",
+          "n": 17,
+          "n_senses": 2,
+          "intra_cosine": 0.6128,
+          "inter_cosine": 0.5086,
+          "margin": 0.1042,
+          "linear_probe_acc": 0.8889
+        },
+        "hati": {
+          "category": "polysemy",
+          "n": 17,
+          "n_senses": 2,
+          "intra_cosine": 0.6661,
+          "inter_cosine": 0.5454,
+          "margin": 0.1207,
+          "linear_probe_acc": 1.0
+        },
+        "jalan": {
+          "category": "polysemy",
+          "n": 24,
+          "n_senses": 2,
+          "intra_cosine": 0.71,
+          "inter_cosine": 0.3834,
+          "margin": 0.3266,
+          "linear_probe_acc": 1.0
+        },
+        "jam": {
+          "category": "homonym",
+          "n": 24,
+          "n_senses": 2,
+          "intra_cosine": 0.6192,
+          "inter_cosine": 0.4234,
+          "margin": 0.1958,
+          "linear_probe_acc": 0.88
+        },
+        "jarak": {
+          "category": "homonym",
+          "n": 30,
+          "n_senses": 2,
+          "intra_cosine": 0.5078,
+          "inter_cosine": 0.4428,
+          "margin": 0.065,
+          "linear_probe_acc": 0.9
+        },
+        "jatuh": {
+          "category": "polysemy",
+          "n": 15,
+          "n_senses": 2,
+          "intra_cosine": 0.4733,
+          "inter_cosine": 0.4159,
+          "margin": 0.0573,
+          "linear_probe_acc": 0.8667
+        },
+        "kabur": {
+          "category": "homonym",
+          "n": 14,
+          "n_senses": 2,
+          "intra_cosine": 0.5168,
+          "inter_cosine": 0.3817,
+          "margin": 0.1351,
+          "linear_probe_acc": 0.9333
+        },
+        "kaca": {
+          "category": "homonym",
+          "n": 25,
+          "n_senses": 2,
+          "intra_cosine": 0.5471,
+          "inter_cosine": 0.267,
+          "margin": 0.28,
+          "linear_probe_acc": 0.9583
+        },
+        "kaki": {
+          "category": "polysemy",
+          "n": 20,
+          "n_senses": 2,
+          "intra_cosine": 0.5424,
+          "inter_cosine": 0.4674,
+          "margin": 0.0751,
+          "linear_probe_acc": 0.8
+        },
+        "kala": {
+          "category": "homonym",
+          "n": 15,
+          "n_senses": 2,
+          "intra_cosine": 0.6064,
+          "inter_cosine": 0.3549,
+          "margin": 0.2515,
+          "linear_probe_acc": 0.9333
+        },
+        "kali": {
+          "category": "homonym",
+          "n": 19,
+          "n_senses": 2,
+          "intra_cosine": 0.5382,
+          "inter_cosine": 0.3678,
+          "margin": 0.1704,
+          "linear_probe_acc": 0.9444
+        },
+        "kapal": {
+          "category": "homonym",
+          "n": 25,
+          "n_senses": 2,
+          "intra_cosine": 0.6998,
+          "inter_cosine": 0.232,
+          "margin": 0.4678,
+          "linear_probe_acc": 1.0
+        },
+        "karang": {
+          "category": "homonym",
+          "n": 27,
+          "n_senses": 2,
+          "intra_cosine": 0.6125,
+          "inter_cosine": 0.1871,
+          "margin": 0.4254,
+          "linear_probe_acc": 1.0
+        },
+        "kembang": {
+          "category": "homonym",
+          "n": 6,
+          "n_senses": 2,
+          "intra_cosine": 0.5295,
+          "inter_cosine": 0.3174,
+          "margin": 0.2121,
+          "linear_probe_acc": 0.8333
+        },
+        "kepala": {
+          "category": "polysemy",
+          "n": 10,
+          "n_senses": 2,
+          "intra_cosine": 0.6699,
+          "inter_cosine": 0.3634,
+          "margin": 0.3065,
+          "linear_probe_acc": 1.0
+        },
+        "keras": {
+          "category": "polysemy",
+          "n": 19,
+          "n_senses": 2,
+          "intra_cosine": 0.5657,
+          "inter_cosine": 0.402,
+          "margin": 0.1637,
+          "linear_probe_acc": 0.8944
+        },
+        "koma": {
+          "category": "homonym",
+          "n": 13,
+          "n_senses": 2,
+          "intra_cosine": 0.6546,
+          "inter_cosine": 0.4722,
+          "margin": 0.1824,
+          "linear_probe_acc": 1.0
+        },
+        "kunci": {
+          "category": "polysemy",
+          "n": 12,
+          "n_senses": 2,
+          "intra_cosine": 0.5926,
+          "inter_cosine": 0.3847,
+          "margin": 0.2079,
+          "linear_probe_acc": 0.9333
+        },
+        "lama": {
+          "category": "homonym",
+          "n": 9,
+          "n_senses": 2,
+          "intra_cosine": 0.481,
+          "inter_cosine": 0.3562,
+          "margin": 0.1248,
+          "linear_probe_acc": 1.0
+        },
+        "lewat": {
+          "category": "homonym",
+          "n": 9,
+          "n_senses": 2,
+          "intra_cosine": 0.5491,
+          "inter_cosine": 0.3549,
+          "margin": 0.1942,
+          "linear_probe_acc": 1.0
+        },
+        "manis": {
+          "category": "polysemy",
+          "n": 22,
+          "n_senses": 2,
+          "intra_cosine": 0.5965,
+          "inter_cosine": 0.4556,
+          "margin": 0.1409,
+          "linear_probe_acc": 0.9091
+        },
+        "masa": {
+          "category": "homonym",
+          "n": 24,
+          "n_senses": 2,
+          "intra_cosine": 0.5045,
+          "inter_cosine": 0.2938,
+          "margin": 0.2107,
+          "linear_probe_acc": 1.0
+        },
+        "massa": {
+          "category": "homonym",
+          "n": 21,
+          "n_senses": 2,
+          "intra_cosine": 0.6261,
+          "inter_cosine": 0.3982,
+          "margin": 0.228,
+          "linear_probe_acc": 1.0
+        },
+        "mata": {
+          "category": "polysemy",
+          "n": 21,
+          "n_senses": 2,
+          "intra_cosine": 0.5817,
+          "inter_cosine": 0.3874,
+          "margin": 0.1944,
+          "linear_probe_acc": 0.95
+        },
+        "matang": {
+          "category": "polysemy",
+          "n": 16,
+          "n_senses": 2,
+          "intra_cosine": 0.5738,
+          "inter_cosine": 0.4497,
+          "margin": 0.1241,
+          "linear_probe_acc": 0.8111
+        },
+        "membaca": {
+          "category": "polysemy",
+          "n": 12,
+          "n_senses": 2,
+          "intra_cosine": 0.6117,
+          "inter_cosine": 0.4843,
+          "margin": 0.1274,
+          "linear_probe_acc": null
+        },
+        "mental": {
+          "category": "homonym",
+          "n": 38,
+          "n_senses": 2,
+          "intra_cosine": 0.6481,
+          "inter_cosine": 0.1525,
+          "margin": 0.4956,
+          "linear_probe_acc": 1.0
+        },
+        "mulut": {
+          "category": "polysemy",
+          "n": 25,
+          "n_senses": 2,
+          "intra_cosine": 0.6047,
+          "inter_cosine": 0.4393,
+          "margin": 0.1654,
+          "linear_probe_acc": 1.0
+        },
+        "naik": {
+          "category": "polysemy",
+          "n": 7,
+          "n_senses": 2,
+          "intra_cosine": 0.6109,
+          "inter_cosine": 0.4056,
+          "margin": 0.2053,
+          "linear_probe_acc": 1.0
+        },
+        "pacar": {
+          "category": "homonym",
+          "n": 6,
+          "n_senses": 2,
+          "intra_cosine": 0.5816,
+          "inter_cosine": 0.3564,
+          "margin": 0.2252,
+          "linear_probe_acc": 0.8333
+        },
+        "pahit": {
+          "category": "polysemy",
+          "n": 15,
+          "n_senses": 2,
+          "intra_cosine": 0.569,
+          "inter_cosine": 0.4725,
+          "margin": 0.0965,
+          "linear_probe_acc": 0.9333
+        },
+        "paku": {
+          "category": "homonym",
+          "n": 21,
+          "n_senses": 2,
+          "intra_cosine": 0.6701,
+          "inter_cosine": 0.5831,
+          "margin": 0.087,
+          "linear_probe_acc": 1.0
+        },
+        "panas": {
+          "category": "polysemy",
+          "n": 21,
+          "n_senses": 2,
+          "intra_cosine": 0.5983,
+          "inter_cosine": 0.4179,
+          "margin": 0.1805,
+          "linear_probe_acc": 0.9045
+        },
+        "pangkat": {
+          "category": "homonym",
+          "n": 22,
+          "n_senses": 2,
+          "intra_cosine": 0.6818,
+          "inter_cosine": 0.4698,
+          "margin": 0.2119,
+          "linear_probe_acc": 1.0
+        },
+        "pasar": {
+          "category": "polysemy",
+          "n": 22,
+          "n_senses": 2,
+          "intra_cosine": 0.6957,
+          "inter_cosine": 0.5099,
+          "margin": 0.1859,
+          "linear_probe_acc": 0.95
+        },
+        "pecah": {
+          "category": "polysemy",
+          "n": 8,
+          "n_senses": 2,
+          "intra_cosine": 0.5115,
+          "inter_cosine": 0.4454,
+          "margin": 0.0661,
+          "linear_probe_acc": 0.6111
+        },
+        "peluru": {
+          "category": "homonym",
+          "n": 24,
+          "n_senses": 2,
+          "intra_cosine": 0.6796,
+          "inter_cosine": 0.4853,
+          "margin": 0.1944,
+          "linear_probe_acc": 0.9583
+        },
+        "perak": {
+          "category": "homonym",
+          "n": 17,
+          "n_senses": 2,
+          "intra_cosine": 0.5583,
+          "inter_cosine": 0.4291,
+          "margin": 0.1293,
+          "linear_probe_acc": 0.9444
+        },
+        "pesan": {
+          "category": "polysemy",
+          "n": 26,
+          "n_senses": 2,
+          "intra_cosine": 0.5574,
+          "inter_cosine": 0.5241,
+          "margin": 0.0333,
+          "linear_probe_acc": null
+        },
+        "pinang": {
+          "category": "homonym",
+          "n": 14,
+          "n_senses": 2,
+          "intra_cosine": 0.6353,
+          "inter_cosine": 0.1786,
+          "margin": 0.4568,
+          "linear_probe_acc": 1.0
+        },
+        "pos": {
+          "category": "homonym",
+          "n": 19,
+          "n_senses": 2,
+          "intra_cosine": 0.6028,
+          "inter_cosine": 0.4479,
+          "margin": 0.1549,
+          "linear_probe_acc": 1.0
+        },
+        "pukul": {
+          "category": "homonym",
+          "n": 22,
+          "n_senses": 2,
+          "intra_cosine": 0.6595,
+          "inter_cosine": 0.3233,
+          "margin": 0.3362,
+          "linear_probe_acc": 0.91
+        },
+        "putus": {
+          "category": "polysemy",
+          "n": 6,
+          "n_senses": 2,
+          "intra_cosine": 0.5656,
+          "inter_cosine": 0.4398,
+          "margin": 0.1258,
+          "linear_probe_acc": 1.0
+        },
+        "rapat": {
+          "category": "homonym",
+          "n": 16,
+          "n_senses": 2,
+          "intra_cosine": 0.6235,
+          "inter_cosine": 0.3142,
+          "margin": 0.3093,
+          "linear_probe_acc": 0.9333
+        },
+        "salam": {
+          "category": "homonym",
+          "n": 16,
+          "n_senses": 2,
+          "intra_cosine": 0.5537,
+          "inter_cosine": 0.4252,
+          "margin": 0.1285,
+          "linear_probe_acc": 0.9333
+        },
+        "sampai": {
+          "category": "homonym",
+          "n": 12,
+          "n_senses": 2,
+          "intra_cosine": 0.4881,
+          "inter_cosine": 0.32,
+          "margin": 0.1681,
+          "linear_probe_acc": 1.0
+        },
+        "sari": {
+          "category": "homonym",
+          "n": 15,
+          "n_senses": 2,
+          "intra_cosine": 0.5321,
+          "inter_cosine": 0.4173,
+          "margin": 0.1147,
+          "linear_probe_acc": 1.0
+        },
+        "sedang": {
+          "category": "homonym",
+          "n": 14,
+          "n_senses": 2,
+          "intra_cosine": 0.6031,
+          "inter_cosine": 0.3528,
+          "margin": 0.2503,
+          "linear_probe_acc": 1.0
+        },
+        "sel": {
+          "category": "homonym",
+          "n": 24,
+          "n_senses": 2,
+          "intra_cosine": 0.6011,
+          "inter_cosine": 0.4193,
+          "margin": 0.1818,
+          "linear_probe_acc": 0.9583
+        },
+        "selang": {
+          "category": "homonym",
+          "n": 6,
+          "n_senses": 2,
+          "intra_cosine": 0.5058,
+          "inter_cosine": 0.416,
+          "margin": 0.0898,
+          "linear_probe_acc": 0.8333
+        },
+        "semi": {
+          "category": "homonym",
+          "n": 11,
+          "n_senses": 2,
+          "intra_cosine": 0.7486,
+          "inter_cosine": 0.478,
+          "margin": 0.2705,
+          "linear_probe_acc": 1.0
+        },
+        "seri": {
+          "category": "homonym",
+          "n": 25,
+          "n_senses": 2,
+          "intra_cosine": 0.6715,
+          "inter_cosine": 0.3836,
+          "margin": 0.2878,
+          "linear_probe_acc": 1.0
+        },
+        "sumber": {
+          "category": "polysemy",
+          "n": 22,
+          "n_senses": 2,
+          "intra_cosine": 0.4769,
+          "inter_cosine": 0.4377,
+          "margin": 0.0391,
+          "linear_probe_acc": 0.9
+        },
+        "tahu": {
+          "category": "homonym",
+          "n": 27,
+          "n_senses": 2,
+          "intra_cosine": 0.7106,
+          "inter_cosine": 0.3488,
+          "margin": 0.3618,
+          "linear_probe_acc": 0.96
+        },
+        "tajam": {
+          "category": "polysemy",
+          "n": 15,
+          "n_senses": 2,
+          "intra_cosine": 0.5616,
+          "inter_cosine": 0.5143,
+          "margin": 0.0473,
+          "linear_probe_acc": 0.8542
+        },
+        "tangan": {
+          "category": "polysemy",
+          "n": 17,
+          "n_senses": 2,
+          "intra_cosine": 0.6099,
+          "inter_cosine": 0.3407,
+          "margin": 0.2691,
+          "linear_probe_acc": 1.0
+        },
+        "tawar": {
+          "category": "homonym",
+          "n": 24,
+          "n_senses": 2,
+          "intra_cosine": 0.6949,
+          "inter_cosine": 0.3868,
+          "margin": 0.3081,
+          "linear_probe_acc": 0.9583
+        },
+        "terang": {
+          "category": "polysemy",
+          "n": 7,
+          "n_senses": 2,
+          "intra_cosine": 0.7224,
+          "inter_cosine": 0.463,
+          "margin": 0.2594,
+          "linear_probe_acc": 0.875
+        },
+        "teras": {
+          "category": "polysemy",
+          "n": 5,
+          "n_senses": 2,
+          "intra_cosine": 0.683,
+          "inter_cosine": 0.2733,
+          "margin": 0.4097,
+          "linear_probe_acc": null
+        },
+        "tim": {
+          "category": "homonym",
+          "n": 24,
+          "n_senses": 2,
+          "intra_cosine": 0.5598,
+          "inter_cosine": 0.2669,
+          "margin": 0.293,
+          "linear_probe_acc": 1.0
+        },
+        "titik": {
+          "category": "homonym",
+          "n": 19,
+          "n_senses": 2,
+          "intra_cosine": 0.5627,
+          "inter_cosine": 0.4484,
+          "margin": 0.1143,
+          "linear_probe_acc": 0.9444
+        },
+        "turun": {
+          "category": "polysemy",
+          "n": 6,
+          "n_senses": 2,
+          "intra_cosine": 0.5187,
+          "inter_cosine": 0.4854,
+          "margin": 0.0333,
+          "linear_probe_acc": 0.6667
+        },
+        "virus": {
+          "category": "polysemy",
+          "n": 22,
+          "n_senses": 2,
+          "intra_cosine": 0.6372,
+          "inter_cosine": 0.5921,
+          "margin": 0.045,
+          "linear_probe_acc": 0.96
+        }
+      }
+    }
+  }
+}

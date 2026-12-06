@@ -1,0 +1,117 @@
+{
+  "indobenchmark/indobert-base-p1": {
+    "model_name": "indobenchmark/indobert-base-p1",
+    "device": "cpu",
+    "vocab_size": 30521,
+    "is_fast_tokenizer": true,
+    "has_trained_mlm_head": false,
+    "missing_mlm_keys": [
+      "cls.predictions.bias",
+      "cls.predictions.decoder.bias",
+      "cls.predictions.transform.LayerNorm.bias",
+      "cls.predictions.transform.LayerNorm.weight",
+      "cls.predictions.transform.dense.bias",
+      "cls.predictions.transform.dense.weight"
+    ],
+    "probe_predictions": {
+      "Saya [MASK] menyelesaikan pekerjaan ini.": [
+        [
+          "##vi",
+          0.0003
+        ],
+        [
+          "press",
+          0.0002
+        ],
+        [
+          "wal",
+          0.0002
+        ],
+        [
+          "gmn",
+          0.0002
+        ],
+        [
+          "##afi",
+          0.0002
+        ]
+      ],
+      "Ular kobra itu memiliki [MASK] yang mematikan.": [
+        [
+          "memberikan",
+          0.0003
+        ],
+        [
+          "yang",
+          0.0003
+        ],
+        [
+          "menyediakan",
+          0.0003
+        ],
+        [
+          "peluru",
+          0.0002
+        ],
+        [
+          "peri",
+          0.0002
+        ]
+      ]
+    }
+  },
+  "indolem/indobert-base-uncased": {
+    "model_name": "indolem/indobert-base-uncased",
+    "device": "cpu",
+    "vocab_size": 31923,
+    "is_fast_tokenizer": true,
+    "has_trained_mlm_head": true,
+    "missing_mlm_keys": [],
+    "probe_predictions": {
+      "Saya [MASK] menyelesaikan pekerjaan ini.": [
+        [
+          "harus",
+          0.267
+        ],
+        [
+          "akan",
+          0.1463
+        ],
+        [
+          "telah",
+          0.1325
+        ],
+        [
+          "ingin",
+          0.064
+        ],
+        [
+          ".",
+          0.0511
+        ]
+      ],
+      "Ular kobra itu memiliki [MASK] yang mematikan.": [
+        [
+          "kekuatan",
+          0.0912
+        ],
+        [
+          "mantra",
+          0.0638
+        ],
+        [
+          "penyakit",
+          0.0567
+        ],
+        [
+          "sihir",
+          0.0326
+        ],
+        [
+          "ular",
+          0.0237
+        ]
+      ]
+    }
+  }
+}

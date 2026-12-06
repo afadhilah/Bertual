@@ -1,0 +1,146 @@
+{
+  "model_name": "indobenchmark/indobert-base-p1",
+  "layer_strategy": "last4_avg",
+  "n_sentences": 1805,
+  "seeds": [
+    42,
+    100,
+    2026
+  ],
+  "zero_shot_gloss_baseline": {
+    "overall": {
+      "n": 1805,
+      "accuracy": 0.9224,
+      "macro_f1": 0.8604
+    },
+    "homonym": {
+      "n": 1117,
+      "accuracy": 0.9248,
+      "macro_f1": 0.8879
+    },
+    "polysemy": {
+      "n": 688,
+      "accuracy": 0.9186,
+      "macro_f1": 0.8192
+    }
+  },
+  "prototype_baseline_seen_cv": {
+    "overall": {
+      "n": 1805,
+      "accuracy": 0.9496,
+      "macro_f1": 0.8716
+    },
+    "homonym": {
+      "n": 1117,
+      "accuracy": 0.9705,
+      "macro_f1": 0.9279
+    },
+    "polysemy": {
+      "n": 688,
+      "accuracy": 0.9157,
+      "macro_f1": 0.7871
+    }
+  },
+  "gloss_biencoder_seen_cv": {
+    "mean_accuracy": 0.9601,
+    "std_accuracy": 0.0034,
+    "mean_macro_f1": 0.9087,
+    "std_macro_f1": 0.0083,
+    "breakdown_seed0": {
+      "overall": {
+        "n": 1805,
+        "accuracy": 0.9557,
+        "macro_f1": 0.9012
+      },
+      "homonym": {
+        "n": 1117,
+        "accuracy": 0.9705,
+        "macro_f1": 0.9231
+      },
+      "polysemy": {
+        "n": 688,
+        "accuracy": 0.9317,
+        "macro_f1": 0.8683
+      }
+    }
+  },
+  "gloss_biencoder_unseen_words_cv": {
+    "mean_accuracy": 0.867,
+    "std_accuracy": 0.0134,
+    "mean_macro_f1": 0.796,
+    "std_macro_f1": 0.0175,
+    "breakdown_seed0": {
+      "overall": {
+        "n": 1805,
+        "accuracy": 0.8803,
+        "macro_f1": 0.817
+      },
+      "homonym": {
+        "n": 1117,
+        "accuracy": 0.8559,
+        "macro_f1": 0.7928
+      },
+      "polysemy": {
+        "n": 688,
+        "accuracy": 0.9201,
+        "macro_f1": 0.8534
+      }
+    }
+  },
+  "calibration_rq3": {
+    "fitted_temperature": 2.0552,
+    "ece_before_calibration": 0.0289,
+    "ece_after_calibration": 0.0147,
+    "risk_coverage_curve": [
+      {
+        "threshold": 0.0,
+        "coverage": 1.0,
+        "selective_risk": 0.0421,
+        "n_accepted": 903
+      },
+      {
+        "threshold": 0.5,
+        "coverage": 1.0,
+        "selective_risk": 0.0421,
+        "n_accepted": 903
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 0.9878,
+        "selective_risk": 0.0336,
+        "n_accepted": 892
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 0.9723,
+        "selective_risk": 0.0273,
+        "n_accepted": 878
+      },
+      {
+        "threshold": 0.8,
+        "coverage": 0.9358,
+        "selective_risk": 0.0178,
+        "n_accepted": 845
+      },
+      {
+        "threshold": 0.85,
+        "coverage": 0.9236,
+        "selective_risk": 0.0132,
+        "n_accepted": 834
+      },
+      {
+        "threshold": 0.9,
+        "coverage": 0.8804,
+        "selective_risk": 0.0088,
+        "n_accepted": 795
+      },
+      {
+        "threshold": 0.95,
+        "coverage": 0.8128,
+        "selective_risk": 0.0041,
+        "n_accepted": 734
+      }
+    ]
+  },
+  "saved_checkpoint": "model_artifacts\\wsd_gloss_biencoder.pt"
+}

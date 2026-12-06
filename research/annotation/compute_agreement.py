@@ -124,7 +124,7 @@ def compute_wsd_report(
     for item_id in shared_ids:
         rec_a = records_a[item_id]
         rec_b = records_b[item_id]
-        word = rec_a.get("target_word", "unknown")
+        word = rec_a.get("target") or rec_a.get("target_word", "unknown")
         cat = rec_a.get("category", "unknown")
         by_word[word][0].append(rec_a["sense_id"])
         by_word[word][1].append(rec_b["sense_id"])
