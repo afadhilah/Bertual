@@ -425,42 +425,104 @@ def run_full_analysis(
     }
 
 
+def _build_clean_word_labels(
+    analyses: Dict[int, dict],
+    indices: List[int],
+) -> Dict[int, str]:
+    """Build clean human-readable pill labels (without token index numbers)."""
+    raw_labels: Dict[int, str] = {}
+    for i in indices:
+        item = analyses[i]
+        word = item["target_word"]
+        if item.get("is_general"):
+            sub = "sinonim"
+        elif item.get("abstain_type") != "none":
+            sub = f"abstain ({item['abstain_type']})"
+        elif item.get("sense_info"):
+            sub = item["sense_info"]["label"].replace("_", " ")
+        else:
+            sub = "OOV"
+        raw_labels[i] = f"{word} · {sub}"
+
+    # If duplicate (word, sub) occurs, disambiguate with a nearby context word (still no numbers)
+    counts: Dict[str, int] = {}
+    for lbl in raw_labels.values():
+        counts[lbl] = counts.get(lbl, 0) + 1
+
+    final_labels: Dict[int, str] = {}
+    for i in indices:
+        lbl = raw_labels[i]
+        if counts[lbl] > 1:
+            toks = analyses[i].get("tokens", [])
+            ctx = toks[i + 1] if i + 1 < len(toks) else (toks[i - 1] if i > 0 else "")
+            if ctx:
+                lbl = f"{lbl} ({ctx})"
+        final_labels[i] = lbl
+    return final_labels
+
+
+def render_word_pills_selector(
+    analyses: Dict[int, dict],
+    indices: List[int],
+    cur_idx: int,
+    key: str,
+    label: str = "Pilih kata fokus",
+) -> int:
+    """Render sleek pill chips (no raw index numbers) to pick the focused word."""
+    if cur_idx not in indices:
+        cur_idx = indices[0]
+    if len(indices) <= 1:
+        return indices[0]
+
+    labels = _build_clean_word_labels(analyses, indices)
+    if hasattr(st, "pills"):
+        chosen = st.pills(
+            label,
+            options=indices,
+            default=cur_idx,
+            format_func=lambda i: labels[i],
+            selection_mode="single",
+            key=key,
+        )
+        return chosen if chosen is not None else cur_idx
+
+    if hasattr(st, "segmented_control"):
+        chosen = st.segmented_control(
+            label,
+            options=indices,
+            default=cur_idx,
+            format_func=lambda i: labels[i],
+            selection_mode="single",
+            key=key,
+        )
+        return chosen if chosen is not None else cur_idx
+
+    return st.selectbox(
+        label,
+        options=indices,
+        index=indices.index(cur_idx),
+        format_func=lambda i: labels[i],
+        key=key,
+    )
+
+
 def ensure_analysis(settings: dict, key_prefix: str = "page") -> dict:
-    """Return the focused analysis (with a multi-word selector when >1 word was detected)."""
-    analyses: Dict[int, dict] = st.session_state.get("last_analyses") or {}
-    if analyses:
-        idxs = sorted(analyses.keys())
-        cur_idx = st.session_state.get("focused_idx", idxs[0])
-        if cur_idx not in analyses:
-            cur_idx = idxs[0]
-
-        if len(idxs) > 1:
-            def _fmt_word(i: int) -> str:
-                item = analyses[i]
-                if item.get("is_general"):
-                    tag = "kata umum"
-                elif item.get("abstain_type") != "none":
-                    tag = f"abstain: {item['abstain_type']}"
-                elif item.get("sense_info"):
-                    tag = f"{item['sense_info']['sense_id']} · {item['sense_info']['label'].replace('_', ' ')}"
-                else:
-                    tag = "OOV"
-                return f"[{i}] {item['target_word']}  —  {tag}"
-
-            selected_idx = st.selectbox(
-                f"Pilih kata fokus ({len(idxs)} kata terdeteksi di kalimat):",
-                options=idxs,
-                index=idxs.index(cur_idx),
-                format_func=_fmt_word,
-                key=f"{key_prefix}_word_selector",
-            )
-            st.session_state["focused_idx"] = selected_idx
-            st.session_state["last_analysis"] = analyses[selected_idx]
-            return analyses[selected_idx]
-
-        st.session_state["focused_idx"] = idxs[0]
-        st.session_state["last_analysis"] = analyses[idxs[0]]
-        return analyses[idxs[0]]
+    """Return the focused analysis (with clean pill selector when >1 word was detected)."""
+    multi = st.session_state.get("multi_analysis") or {}
+    analyses: Dict[int, dict] = multi.get("analyses") or st.session_state.get("last_analyses") or {}
+    detected: List[int] = multi.get("detected_indices") or sorted(analyses.keys())
+    if analyses and detected:
+        cur_idx = st.session_state.get("focused_idx", detected[0])
+        selected_idx = render_word_pills_selector(
+            analyses,
+            detected,
+            cur_idx,
+            key=f"{key_prefix}_word_pills",
+            label="Pilih kata fokus:",
+        )
+        st.session_state["focused_idx"] = selected_idx
+        st.session_state["last_analysis"] = analyses[selected_idx]
+        return analyses[selected_idx]
 
     analysis = st.session_state.get("last_analysis")
     if analysis:
@@ -481,41 +543,49 @@ def ensure_analysis(settings: dict, key_prefix: str = "page") -> dict:
 # SIDEBAR
 # =============================================================================
 def render_sidebar() -> dict:
+    nav_icons = {
+        PAGES[0]: "✦  Analyzer",
+        PAGES[1]: "◎  Context Inspector",
+        PAGES[2]: "⇄  Candidate Comparison",
+        PAGES[3]: "▤  Research Evaluation",
+    }
     with st.sidebar:
         md(ui.sidebar_brand("BERTual", "Context-Aware Lexical Understanding & Substitution"))
 
         md(ui.side_label("Navigasi"))
-        page = st.radio("Navigasi halaman", PAGES, key="nav", label_visibility="collapsed")
+        page = st.radio(
+            "Navigasi halaman",
+            PAGES,
+            format_func=lambda p: nav_icons.get(p, p),
+            key="nav",
+            label_visibility="collapsed",
+        )
 
-        md(ui.side_label("Ambang abstention (RQ3)"))
-        tau_sense = st.slider("τ_sense — abstain makna", 0.0, 0.98, 0.75, 0.05)
-        tau_sub = st.slider("τ_sub — abstain substitusi", 0.0, 0.95, 0.60, 0.05)
+        md('<hr class="side-divider"/>')
+        md(ui.side_label("Pengaturan"))
         use_stanza = st.toggle("Stanza POS tagging", value=True)
         use_open_fallback = st.toggle(
-            "Zero-shot terbuka (Wiktionary + WordNet)",
+            "Zero-shot terbuka (Wiktionary)",
             value=True,
-            help="Memperluas deteksi di luar 100 kata inti menggunakan 5.854 kata ambigu Wiktionary ID & 5.515 sinonim terverifikasi WordNet Bahasa.",
+            help="Memperluas deteksi di luar inventaris inti menggunakan 5.854 kata ambigu Wiktionary ID & 5.515 sinonim terverifikasi WordNet Bahasa.",
         )
 
-        last = st.session_state.get("last_analysis")
-        if last:
-            md(ui.side_label("Analisis terakhir"))
+        with st.expander("Ambang Abstention (RQ3)", expanded=False):
+            tau_sense = st.slider("τ_sense — abstain makna", 0.0, 0.98, 0.75, 0.05)
+            tau_sub = st.slider("τ_sub — abstain substitusi", 0.0, 0.95, 0.60, 0.05)
+
+
+        n_core = 2000
+        with st.expander("Info Model & Inventaris", expanded=False):
             md(
                 ui.h(
-                    f'<div class="side-status"><b>{html.escape(last["target_word"])}</b> '
-                    f'[{last["target_index"]}] → {html.escape(str(last["wsd_sense_id"] or "OOV"))}</div>'
+                    f'<div class="side-note">'
+                    f'WSD: <code>{html.escape(DEFAULT_INDOBERT_MODEL)}</code><br/>'
+                    f'MLM: <code>{html.escape(FALLBACK_MLM_MODEL)}</code><br/>'
+                    f"Inventaris inti: <b>{n_core:,} kata</b> (terlatih)<br/>"
+                    "Fallback: 5.854 Wiktionary + 5.515 WordNet</div>"
                 )
             )
-
-        md(ui.side_label("Model"))
-        md(
-            ui.h(
-                f'<div class="side-note">WSD: <code>{html.escape(DEFAULT_INDOBERT_MODEL)}</code><br/>'
-                f'MLM: <code>{html.escape(FALLBACK_MLM_MODEL)}</code><br/>'
-                "Inventaris inti: 100 kata (terlatih)<br/>"
-                "Fallback terbuka: 5.854 Wiktionary + 18.265 WordNet</div>"
-            )
-        )
     return {
         "page": page,
         "tau_sense": tau_sense,
@@ -1278,32 +1348,20 @@ def page_analyzer(settings: dict) -> None:
         md(ui.section_title(f"Pratinjau kalimat interaktif"))
         render_interactive_preview_component(tokens, analyses)
 
-        # ---- Compact focus selector for bottom KPI cards + Inspector/Comparison sync ----
+        # ---- Sleek pill selector for bottom KPI cards + Inspector/Comparison sync ----
         focused_idx = st.session_state.get("focused_idx", detected[0])
-        if focused_idx not in analyses:
-            focused_idx = detected[0]
-
-        if len(detected) > 1:
-            focused_idx = st.radio(
-                "Inspeksi detail KPI & halaman 02–03 untuk kata:",
-                options=detected,
-                index=detected.index(focused_idx),
-                horizontal=True,
-                format_func=lambda idx: (
-                    f"[{idx}] {tokens[idx]} · "
-                    + (
-                        f"Abstain ({analyses[idx]['abstain_type']})"
-                        if analyses[idx]["abstain_type"] != "none"
-                        else (analyses[idx]["sense_info"]["label"] if analyses[idx]["sense_info"] else "-")
-                    )
-                ),
-                key="focus_radio_multi",
-            )
+        focused_idx = render_word_pills_selector(
+            analyses,
+            detected,
+            focused_idx,
+            key="focus_pills_multi",
+            label="Kata fokus untuk detail & inspeksi:",
+        )
         st.session_state["focused_idx"] = focused_idx
         a = analyses[focused_idx]
         st.session_state["last_analysis"] = a
 
-        md(ui.section_title(f"Detail kata fokus: [{focused_idx}] {a['target_word']}"))
+        md(ui.section_title(f"Detail kata fokus: {a['target_word']}"))
         k1, k2, k3, k4 = st.columns(4, gap="medium")
         with k1:
             md(

@@ -1,7 +1,7 @@
 {
   "model_name": "indobenchmark/indobert-base-p1",
   "layer_strategy": "last4_avg",
-  "n_sentences": 1805,
+  "n_sentences": 5611,
   "seeds": [
     42,
     100,
@@ -9,138 +9,138 @@
   ],
   "zero_shot_gloss_baseline": {
     "overall": {
-      "n": 1805,
-      "accuracy": 0.9224,
-      "macro_f1": 0.8604
+      "n": 5611,
+      "accuracy": 0.975,
+      "macro_f1": 0.9787
     },
     "homonym": {
-      "n": 1117,
-      "accuracy": 0.9248,
-      "macro_f1": 0.8879
+      "n": 1222,
+      "accuracy": 0.9313,
+      "macro_f1": 0.9143
     },
     "polysemy": {
-      "n": 688,
-      "accuracy": 0.9186,
-      "macro_f1": 0.8192
+      "n": 4389,
+      "accuracy": 0.9872,
+      "macro_f1": 0.9875
     }
   },
   "prototype_baseline_seen_cv": {
     "overall": {
-      "n": 1805,
-      "accuracy": 0.9496,
-      "macro_f1": 0.8716
+      "n": 5611,
+      "accuracy": 0.8818,
+      "macro_f1": 0.6228
     },
     "homonym": {
-      "n": 1117,
-      "accuracy": 0.9705,
-      "macro_f1": 0.9279
+      "n": 1222,
+      "accuracy": 0.9558,
+      "macro_f1": 0.8184
     },
     "polysemy": {
-      "n": 688,
-      "accuracy": 0.9157,
-      "macro_f1": 0.7871
+      "n": 4389,
+      "accuracy": 0.8612,
+      "macro_f1": 0.5955
     }
   },
   "gloss_biencoder_seen_cv": {
-    "mean_accuracy": 0.9601,
-    "std_accuracy": 0.0034,
-    "mean_macro_f1": 0.9087,
-    "std_macro_f1": 0.0083,
+    "mean_accuracy": 0.9285,
+    "std_accuracy": 0.0017,
+    "mean_macro_f1": 0.7602,
+    "std_macro_f1": 0.0062,
     "breakdown_seed0": {
       "overall": {
-        "n": 1805,
-        "accuracy": 0.9557,
-        "macro_f1": 0.9012
+        "n": 5611,
+        "accuracy": 0.926,
+        "macro_f1": 0.7527
       },
       "homonym": {
-        "n": 1117,
-        "accuracy": 0.9705,
-        "macro_f1": 0.9231
+        "n": 1222,
+        "accuracy": 0.9615,
+        "macro_f1": 0.87
       },
       "polysemy": {
-        "n": 688,
-        "accuracy": 0.9317,
-        "macro_f1": 0.8683
+        "n": 4389,
+        "accuracy": 0.9162,
+        "macro_f1": 0.7376
       }
     }
   },
   "gloss_biencoder_unseen_words_cv": {
-    "mean_accuracy": 0.867,
-    "std_accuracy": 0.0134,
-    "mean_macro_f1": 0.796,
-    "std_macro_f1": 0.0175,
+    "mean_accuracy": 0.7915,
+    "std_accuracy": 0.0034,
+    "mean_macro_f1": 0.6158,
+    "std_macro_f1": 0.0067,
     "breakdown_seed0": {
       "overall": {
-        "n": 1805,
-        "accuracy": 0.8803,
-        "macro_f1": 0.817
+        "n": 5611,
+        "accuracy": 0.7947,
+        "macro_f1": 0.6118
       },
       "homonym": {
-        "n": 1117,
-        "accuracy": 0.8559,
-        "macro_f1": 0.7928
+        "n": 1222,
+        "accuracy": 0.8421,
+        "macro_f1": 0.742
       },
       "polysemy": {
-        "n": 688,
-        "accuracy": 0.9201,
-        "macro_f1": 0.8534
+        "n": 4389,
+        "accuracy": 0.7815,
+        "macro_f1": 0.5967
       }
     }
   },
   "calibration_rq3": {
-    "fitted_temperature": 2.0552,
-    "ece_before_calibration": 0.0289,
-    "ece_after_calibration": 0.0147,
+    "fitted_temperature": 1.7874,
+    "ece_before_calibration": 0.0418,
+    "ece_after_calibration": 0.0057,
     "risk_coverage_curve": [
       {
         "threshold": 0.0,
         "coverage": 1.0,
-        "selective_risk": 0.0421,
-        "n_accepted": 903
+        "selective_risk": 0.0752,
+        "n_accepted": 2806
       },
       {
         "threshold": 0.5,
-        "coverage": 1.0,
-        "selective_risk": 0.0421,
-        "n_accepted": 903
+        "coverage": 0.9964,
+        "selective_risk": 0.0747,
+        "n_accepted": 2796
       },
       {
         "threshold": 0.6,
-        "coverage": 0.9878,
-        "selective_risk": 0.0336,
-        "n_accepted": 892
+        "coverage": 0.9615,
+        "selective_risk": 0.0619,
+        "n_accepted": 2698
       },
       {
         "threshold": 0.7,
-        "coverage": 0.9723,
-        "selective_risk": 0.0273,
-        "n_accepted": 878
+        "coverage": 0.9234,
+        "selective_risk": 0.0517,
+        "n_accepted": 2591
       },
       {
         "threshold": 0.8,
-        "coverage": 0.9358,
-        "selective_risk": 0.0178,
-        "n_accepted": 845
+        "coverage": 0.8703,
+        "selective_risk": 0.0381,
+        "n_accepted": 2442
       },
       {
         "threshold": 0.85,
-        "coverage": 0.9236,
-        "selective_risk": 0.0132,
-        "n_accepted": 834
+        "coverage": 0.8307,
+        "selective_risk": 0.0296,
+        "n_accepted": 2331
       },
       {
         "threshold": 0.9,
-        "coverage": 0.8804,
-        "selective_risk": 0.0088,
-        "n_accepted": 795
+        "coverage": 0.7716,
+        "selective_risk": 0.0249,
+        "n_accepted": 2165
       },
       {
         "threshold": 0.95,
-        "coverage": 0.8128,
-        "selective_risk": 0.0041,
-        "n_accepted": 734
+        "coverage": 0.6475,
+        "selective_risk": 0.016,
+        "n_accepted": 1817
       }
     ]
   },
-  "saved_checkpoint": "model_artifacts\\wsd_gloss_biencoder.pt"
+  "saved_checkpoint": "/content/drive/MyDrive/bertual_2000_out/wsd_gloss_biencoder.pt"
 }
