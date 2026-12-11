@@ -25,7 +25,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from demo2 import styles as ui
+from demo import styles as ui
 from nlp_engine.candidates.lexical_dictionary import LexicalDictionary
 from nlp_engine.encoders.indobert_encoder import (
     DEFAULT_INDOBERT_MODEL,
