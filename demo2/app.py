@@ -331,56 +331,6 @@ def run_full_analysis(
     best_score = 0.0
     recommendation = None
 
-    if wsd_pred.sense_id is None:
-        abstain_type = "sense"
-        abstain_reason = f"Kata '{target_word}' berada di luar inventaris makna (Abstain-makna)."
-    elif wsd_pred.confidence < tau_sense:
-        abstain_type = "sense"
-        abstain_reason = (
-            f"Confidence WSD terkalibrasi ({wsd_pred.confidence:.1%}) < τ_sense ({tau_sense:.0%}). "
-            "Konteks dinilai ambigu (Abstain-makna)."
-        )
-    else:
-        # For Core 100 (sense-aligned dict), S_wsd gets strong weight (0.50).
-        # For Open Zero-Shot (unfiltered WordNet synset union), rely primarily on contextual S_ctx + S_sem.
-        is_core = inventory_source == "Core 100"
-        p_cands_raw, _, _, best_score = evaluate_path_b_variants_single(
-            mlm_enc,
-            active_dictionary,
-            inflector,
-            norm_sent,
-            target_index,
-            target_word,
-            predicted_sense=wsd_pred.sense_id,
-            alpha=0.25 if is_core else 0.45,
-            beta=0.25 if is_core else 0.45,
-            gamma=0.50 if is_core else 0.10,
-        )
-        sense_set = {
-            c.word.lower() for c in active_dictionary.get_candidates(target_word, sense_id=wsd_pred.sense_id)
-        }
-        # Keep sense-aligned synonyms cleanly; filter out noisy MLM stopwords/fillers
-        if is_core and sense_set:
-            p_cands = [w for w in p_cands_raw if w.lower() in sense_set][:6]
-        else:
-            p_cands = [w for w in p_cands_raw if w.lower() not in _ID_STOPWORDS][:6]
-
-        p_scores = {w: round(max(0.1, best_score - (i * 0.07)), 3) for i, w in enumerate(p_cands)}
-        if not p_cands or best_score < tau_sub:
-            abstain_type = "substitution"
-            abstain_reason = (
-                f"Skor kandidat terbaik ({best_score:.2f}) < τ_sub ({tau_sub:.2f}). "
-                "Kata asli dipertahankan (Abstain-substitusi)."
-            )
-        else:
-            recommendation = p_cands[0]
-
-    sense_dict_words = (
-        {c.word.lower() for c in active_dictionary.get_candidates(target_word, sense_id=wsd_pred.sense_id)}
-        if wsd_pred.sense_id
-        else set()
-    )
-
     mwe_sub = IndonesianMWESubstitutor()
     mwe_suggestions = [
         {
@@ -392,6 +342,71 @@ def run_full_analysis(
         }
         for s in mwe_sub.suggest(tokens, target_index, wsd_pred.sense_id)
     ]
+
+    sense_set = (
+        {c.word.lower() for c in active_dictionary.get_candidates(target_word, sense_id=wsd_pred.sense_id)}
+        if wsd_pred.sense_id
+        else set()
+    )
+
+    n_senses = max(2, len(all_senses))
+    effective_tau = tau_sense * (2.0 / n_senses)
+    sorted_probs = sorted(wsd_pred.sense_scores.values(), reverse=True) if wsd_pred.sense_scores else []
+    sense_margin = (sorted_probs[0] - sorted_probs[1]) if len(sorted_probs) >= 2 else 1.0
+
+    if wsd_pred.sense_id is None:
+        abstain_type = "sense"
+        abstain_reason = f"Kata '{target_word}' berada di luar inventaris makna (Abstain-makna)."
+    elif wsd_pred.confidence < effective_tau or sense_margin < 0.04:
+        abstain_type = "sense"
+        abstain_reason = (
+            f"Confidence WSD ({wsd_pred.confidence:.1%}, {n_senses} makna) < ambang efektif ({effective_tau:.0%}) "
+            f"atau selisih makna terlalu tipis ({sense_margin:.1%}). Konteks dinilai ambigu (Abstain-makna)."
+        )
+    else:
+        is_core = inventory_source == "Core 100"
+        use_wsd_bonus = is_core and bool(sense_set)
+        if use_wsd_bonus:
+            p_cands_raw, _, _, best_score = evaluate_path_b_variants_single(
+                mlm_enc,
+                active_dictionary,
+                inflector,
+                norm_sent,
+                target_index,
+                target_word,
+                predicted_sense=wsd_pred.sense_id,
+                alpha=0.25,
+                beta=0.25,
+                gamma=0.50,
+                top_k_mlm=0,
+            )
+            p_cands = [w for w in p_cands_raw if w.lower() in sense_set][:6]
+        else:
+            # Never show raw MLM filler words (like berlatih -> batu, dinding) when per-sense dict is empty!
+            # Instead, fall back strictly to verified WordNet Bahasa synonyms filtered by contextual cosine.
+            open_syns = load_open_lexicon()["open_syns"]
+            wn_raw = [
+                w for w in open_syns.get(target_word.lower(), [])
+                if w.lower() != target_word.lower() and w.lower() not in _ID_STOPWORDS and len(w) >= 3
+            ]
+            p_cands, best_score = _rank_wordnet_by_context_cosine(
+                mlm_enc, norm_sent, tokens, target_index, wn_raw, min_cos=0.68, max_drop=0.09
+            )
+
+        p_scores = {w: round(max(0.1, best_score - (i * 0.07)), 3) for i, w in enumerate(p_cands)}
+        if mwe_suggestions:
+            recommendation = mwe_suggestions[0]["replacement"]
+            best_score = max(best_score, 0.85)
+        elif not p_cands or best_score < tau_sub:
+            abstain_type = "substitution"
+            abstain_reason = (
+                "Tidak ditemukan sinonim kamus yang cukup kuat sesuai konteks "
+                f"(skor {best_score:.2f} < τ_sub {tau_sub:.2f}). Kata asli dipertahankan."
+            )
+        else:
+            recommendation = p_cands[0]
+
+    sense_dict_words = sense_set
 
     return {
         "sentence": norm_sent,
@@ -571,11 +586,11 @@ def render_sidebar() -> dict:
         )
 
         with st.expander("Ambang Abstention (RQ3)", expanded=False):
-            tau_sense = st.slider("τ_sense — abstain makna", 0.0, 0.98, 0.75, 0.05)
-            tau_sub = st.slider("τ_sub — abstain substitusi", 0.0, 0.95, 0.60, 0.05)
+            tau_sense = st.slider("τ_sense — abstain makna", 0.0, 0.98, 0.45, 0.05)
+            tau_sub = st.slider("τ_sub — abstain substitusi", 0.0, 0.95, 0.50, 0.05)
 
 
-        n_core = 2000
+        n_core = 22.854
         with st.expander("Info Model & Inventaris", expanded=False):
             md(
                 ui.h(
@@ -598,13 +613,81 @@ def render_sidebar() -> dict:
 # =============================================================================
 # PAGE 01 — ANALYZER (single sentence input + multi-word interactive highlight)
 # =============================================================================
+def _rank_wordnet_by_context_cosine(
+    mlm_enc: IndoBERTEncoder,
+    sentence: str,
+    tokens: List[str],
+    target_index: int,
+    raw_syns: List[str],
+    min_cos: float = 0.65,
+    max_drop: float = 0.09,
+) -> Tuple[List[str], float]:
+    """Rank verified WordNet synonyms by true IndoBERT contextual cosine S_sem and drop unrelated senses."""
+    if not raw_syns:
+        return [], 0.0
+    import torch
+    from nlp_engine.ranking.scoring import cosine_similarity
+
+    target_word = tokens[target_index]
+    cands = [w for w in raw_syns[:20] if " " not in w and w.lower() != target_word.lower()]
+    if not cands:
+        return [], 0.0
+
+    aligned = mlm_enc.align(sentence, target_index, expected_target_word=target_word)
+    h_orig = mlm_enc.encode_target(aligned, layer_strategy="last")
+
+    sub_sents: List[str] = []
+    sub_spans: List[Tuple[int, int]] = []
+    valid_cands: List[str] = []
+    for w in cands:
+        sub_toks = list(aligned.tokens)
+        sub_toks[aligned.target_index] = w
+        sub_sent = " ".join(sub_toks)
+        try:
+            sub_al = mlm_enc.align(sub_sent, aligned.target_index, expected_target_word=w)
+        except Exception:
+            continue
+        sub_sents.append(sub_al.normalized_sentence)
+        sub_spans.append(sub_al.subtoken_span)
+        valid_cands.append(w)
+
+    if not valid_cands:
+        return [], 0.0
+
+    batch_enc = mlm_enc.tokenizer(
+        sub_sents, return_tensors="pt", padding=True, truncation=True, max_length=256
+    ).to(mlm_enc.device)
+    with torch.no_grad():
+        hidden = mlm_enc.encoder(**batch_enc).last_hidden_state
+
+    scored: List[Tuple[str, float]] = []
+    seq_len = int(hidden.shape[1])
+    for bi, (w, (s, e)) in enumerate(zip(valid_cands, sub_spans)):
+        if s >= seq_len:
+            continue
+        vec = hidden[bi, s : min(e, seq_len)].mean(dim=0).cpu().numpy()
+        sim = float(cosine_similarity(h_orig, vec))
+        scored.append((w, sim))
+
+    if not scored:
+        return [], 0.0
+    scored.sort(key=lambda x: x[1], reverse=True)
+    best_sim = scored[0][1]
+    if best_sim < min_cos:
+        return [], round(best_sim, 3)
+
+    # Strict relative margin cutoff: drops unrelated homograph synsets (e.g., pohon -> doa/memohon)
+    kept = [w for w, sim in scored if sim >= min_cos and sim >= (best_sim - max_drop)][:5]
+    return kept, round(best_sim, 3)
+
+
 def analyze_general_word_synonyms(
     sentence: str,
     tokens: List[str],
     target_index: int,
     tau_sub: float,
 ) -> Optional[dict]:
-    """Rank verified WordNet Bahasa ('Y') synonyms for a general content word using IndoBERT S_ctx + S_sem."""
+    """Rank verified WordNet Bahasa ('Y') synonyms for a general content word using strict contextual cosine."""
     target_word = tokens[target_index]
     t_low = target_word.lower()
     open_syns = load_open_lexicon()["open_syns"]
@@ -616,28 +699,10 @@ def analyze_general_word_synonyms(
         return None
 
     res = load_core_models()
-    mlm_enc = res["mlm_encoder"]
-    # Use a pass-through inflector so verified WordNet lemmas are not corrupted by forced prefixing
-    class _PassThroughInflector:
-        def reinflect(self, cand: str, _target: str) -> str:
-            return cand
-
-    temp_dict = LexicalDictionary({t_low: {"general": raw_syns[:25]}})
-    _, _, ranked_no_morph, best_score = evaluate_path_b_variants_single(
-        mlm_enc,
-        temp_dict,
-        _PassThroughInflector(),
-        sentence,
-        target_index,
-        target_word,
-        predicted_sense="general",
-        alpha=0.50,
-        beta=0.50,
-        gamma=0.0,
-        top_k_mlm=0,
+    ranked_words, best_score = _rank_wordnet_by_context_cosine(
+        res["mlm_encoder"], sentence, tokens, target_index, raw_syns, min_cos=0.65, max_drop=0.09
     )
-    ranked_words = [w for w in ranked_no_morph if w.lower() != t_low and w.lower() not in _ID_STOPWORDS][:5]
-    if not ranked_words or best_score < 0.45:
+    if not ranked_words or best_score < 0.65:
         return None
 
     return {
@@ -654,7 +719,7 @@ def analyze_general_word_synonyms(
             "sense_id": "umum",
             "label": "sinonim_umum",
             "upos": "UMUM",
-            "gloss": "Kata umum (non-ambigu) — kandidat sinonim WordNet Bahasa diranking sesuai konteks kalimat oleh IndoBERT.",
+            "gloss": "Kata umum (non-ambigu)",
         },
         "all_senses": [],
         "pos_tags": None,
@@ -686,7 +751,23 @@ def analyze_sentence_all_targets(
     tokens = tokenize_words(norm_sent)
     word_indices = [i for i, t in enumerate(tokens) if any(ch.isalnum() for ch in t)]
 
-    core_indices = [i for i in word_indices if tokens[i].lower() in core_inv]
+    # Skip pure Indonesian function words, conjunctions & basic numerals so they are not highlighted as ambiguous
+    _ui_skip_function_words = {
+        "yang", "dan", "di", "ke", "dari", "pada", "untuk", "dengan", "atau", "ini", "itu",
+        "tersebut", "adalah", "ialah", "oleh", "sebagai", "karena", "sebab", "jika", "bila",
+        "agar", "supaya", "bahwa", "saat", "ketika", "sambil", "sangat", "amat", "tentang",
+        "para", "sang", "si", "juga", "hanya", "saja", "pun", "tidak", "bukan", "sudah",
+        "telah", "belum", "secara", "serta", "tetapi", "tapi", "namun", "sedangkan",
+        "sementara", "saya", "aku", "kamu", "dia", "ia", "kami", "kita", "mereka",
+        "hingga", "sejak", "meski", "meskipun", "walaupun", "walau", "padahal", "setelah",
+        "sebelum", "selama", "kini", "lalu", "kemudian", "satu", "dua", "tiga", "empat",
+        "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh", "sebelas", "puluh",
+        "ratus", "ribu", "juta", "banyak", "semua", "setiap", "beberapa", "sebuah", "suatu",
+    }
+    core_indices = [
+        i for i in word_indices
+        if tokens[i].lower() in core_inv and tokens[i].lower() not in _ui_skip_function_words
+    ]
 
     # If no Core-30 word is found and open fallback is enabled, check Wiktionary ambiguous words
     ambiguous_indices = list(core_indices)
@@ -1691,18 +1772,34 @@ def page_evaluation(settings: dict) -> None:
 
     with ch3:
         with card("hp"):
-            md(ui.card_title("RQ1 — Homonim vs Polisemi", "Linear probe & WSD Macro-F1"))
             hp_summary = rq1["strategies"]["last"]["summary"]
             n_hom_w = hp_summary["homonym"]["n_words"]
             n_pol_w = hp_summary["polysemy"]["n_words"]
-            hp_long = pd.DataFrame(
-                [
-                    {"Kategori": f"Homonim ({n_hom_w})", "Metrik": "Linear probe", "Nilai": hp_summary["homonym"]["mean_linear_probe_acc"]},
-                    {"Kategori": f"Homonim ({n_hom_w})", "Metrik": "WSD Macro-F1", "Nilai": wsd_seen["breakdown_seed0"]["homonym"]["macro_f1"]},
-                    {"Kategori": f"Polisemi ({n_pol_w})", "Metrik": "Linear probe", "Nilai": hp_summary["polysemy"]["mean_linear_probe_acc"]},
-                    {"Kategori": f"Polisemi ({n_pol_w})", "Metrik": "WSD Macro-F1", "Nilai": wsd_seen["breakdown_seed0"]["polysemy"]["macro_f1"]},
-                ]
+            has_lp = (
+                hp_summary["homonym"].get("mean_linear_probe_acc") is not None
+                and hp_summary["polysemy"].get("mean_linear_probe_acc") is not None
             )
+            if has_lp:
+                md(ui.card_title("RQ1 — Homonim vs Polisemi", "Linear probe & WSD Macro-F1"))
+                hp_long = pd.DataFrame(
+                    [
+                        {"Kategori": f"Homonim ({n_hom_w})", "Metrik": "Linear probe", "Nilai": hp_summary["homonym"]["mean_linear_probe_acc"]},
+                        {"Kategori": f"Homonim ({n_hom_w})", "Metrik": "WSD Macro-F1", "Nilai": wsd_seen["breakdown_seed0"]["homonym"]["macro_f1"]},
+                        {"Kategori": f"Polisemi ({n_pol_w})", "Metrik": "Linear probe", "Nilai": hp_summary["polysemy"]["mean_linear_probe_acc"]},
+                        {"Kategori": f"Polisemi ({n_pol_w})", "Metrik": "WSD Macro-F1", "Nilai": wsd_seen["breakdown_seed0"]["polysemy"]["macro_f1"]},
+                    ]
+                )
+            else:
+                md(ui.card_title("RQ1 — Homonim vs Polisemi", "WSD Unseen Accuracy & Macro-F1"))
+                unseen_bd = wsd_rep["gloss_biencoder_unseen_words_cv"]["breakdown_seed0"]
+                hp_long = pd.DataFrame(
+                    [
+                        {"Kategori": f"Homonim ({n_hom_w})", "Metrik": "Unseen Acc", "Nilai": unseen_bd["homonym"]["accuracy"]},
+                        {"Kategori": f"Homonim ({n_hom_w})", "Metrik": "Unseen Macro-F1", "Nilai": unseen_bd["homonym"]["macro_f1"]},
+                        {"Kategori": f"Polisemi ({n_pol_w})", "Metrik": "Unseen Acc", "Nilai": unseen_bd["polysemy"]["accuracy"]},
+                        {"Kategori": f"Polisemi ({n_pol_w})", "Metrik": "Unseen Macro-F1", "Nilai": unseen_bd["polysemy"]["macro_f1"]},
+                    ]
+                )
             show_chart(
                 ui.grouped_bar_chart(hp_long, "Kategori", "Metrik", "Nilai", label_fmt=".1%", axis_fmt="%"),
                 lambda: st.bar_chart(hp_long.pivot(index="Kategori", columns="Metrik", values="Nilai"), height=250),
@@ -1747,18 +1844,20 @@ def page_evaluation(settings: dict) -> None:
         )
 
     with t_wsd:
-        zs = wsd_rep["zero_shot_gloss_baseline"]["overall"]
-        proto = wsd_rep["prototype_baseline_seen_cv"]["overall"]
         unseen = wsd_rep["gloss_biencoder_unseen_words_cv"]
-        wsd_df = pd.DataFrame(
-            [
-                ("Zero-shot gloss (seen & unseen)", zs["accuracy"], zs["macro_f1"]),
-                ("Prototype kNN (seen 5-fold CV)", proto["accuracy"], proto["macro_f1"]),
-                ("Gloss Bi-Encoder (seen 5-fold CV, 3 seed)", wsd_seen["mean_accuracy"], wsd_seen["mean_macro_f1"]),
-                ("Gloss Bi-Encoder (unseen words 5-fold CV)", unseen["mean_accuracy"], unseen["mean_macro_f1"]),
-            ],
-            columns=["Model WSD", "Accuracy", "Macro-F1"],
-        )
+        wsd_rows = []
+        if "stage1_zero_shot_wsd" in wsd_rep and wsd_rep["stage1_zero_shot_wsd"]:
+            s1 = wsd_rep["stage1_zero_shot_wsd"]["overall"]
+            wsd_rows.append(("Stage 1 InfoNCE Zero-Shot (unseen)", s1["accuracy"], s1["macro_f1"]))
+        if "zero_shot_gloss_baseline" in wsd_rep:
+            zs = wsd_rep["zero_shot_gloss_baseline"]["overall"]
+            wsd_rows.append(("Zero-shot gloss (seen & unseen)", zs["accuracy"], zs["macro_f1"]))
+        if "prototype_baseline_seen_cv" in wsd_rep:
+            proto = wsd_rep["prototype_baseline_seen_cv"]["overall"]
+            wsd_rows.append(("Prototype kNN (seen 5-fold CV)", proto["accuracy"], proto["macro_f1"]))
+        wsd_rows.append(("Gloss Bi-Encoder (seen 5-fold CV)", wsd_seen["mean_accuracy"], wsd_seen["mean_macro_f1"]))
+        wsd_rows.append(("Gloss Bi-Encoder (unseen words 5-fold CV)", unseen["mean_accuracy"], unseen["mean_macro_f1"]))
+        wsd_df = pd.DataFrame(wsd_rows, columns=["Model WSD", "Accuracy", "Macro-F1"])
         show_df(
             wsd_df,
             column_config={

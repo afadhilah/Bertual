@@ -17,6 +17,19 @@ from typing import Optional, Tuple
 
 _VOWELS = set("aiueo")
 _MEN_PREFIXES = ("meng", "meny", "mem", "men", "me")
+_NON_INFLECTABLE_WORDS = {
+    "yang", "tidak", "bukan", "jangan", "sangat", "amat", "terlalu", "sudah", "telah",
+    "belum", "masih", "sedang", "akan", "harus", "wajib", "perlu", "ingin", "mau",
+    "dapat", "bisa", "mampu", "punya", "memang", "terus", "selalu", "sering", "lebih",
+    "paling", "kurang", "hampir", "cukup", "agak", "hanya", "cuma", "saja", "juga",
+    "pula", "pun", "ini", "itu", "tersebut", "saya", "aku", "kamu", "anda", "dia",
+    "ia", "beliau", "kami", "kita", "mereka", "para", "sang", "si", "dan", "atau",
+    "serta", "tetapi", "tapi", "namun", "melainkan", "sedangkan", "sementara", "sambil",
+    "karena", "sebab", "lantaran", "jika", "bila", "kalau", "apabila", "agar", "supaya",
+    "bahwa", "ketika", "saat", "sejak", "hingga", "sampai", "di", "ke", "dari", "pada",
+    "dalam", "untuk", "bagi", "buat", "dengan", "oleh", "tentang", "mengenai", "terhadap",
+    "sebagai", "seperti", "antara", "tanpa", "latihan", "batuan", "batu",
+}
 
 
 @dataclass
@@ -145,9 +158,10 @@ class IndonesianInflector:
                 pattern="base",
             )
 
-        # If candidate already carries an Indonesian verbal prefix (meN-, ber-, di-, ter-),
-        # do NOT attach extra -i/-kan suffixes (prevents invalid forms like "beranaki", "membawai").
-        if low_cand.startswith(("meng", "meny", "mem", "men", "me", "ber", "di", "ter")):
+        # Do not attach verbal affixes to function words / stopwords or already-affixed forms
+        if low_cand in _NON_INFLECTABLE_WORDS or low_cand.startswith(
+            ("meng", "meny", "mem", "men", "me", "ber", "di", "ter")
+        ):
             return InflectionResult(
                 surface=_match_case(low_cand, target_surface),
                 status="unchanged",

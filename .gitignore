@@ -22,9 +22,22 @@ model_artifacts/*
 *.pth
 *.safetensors
 *.vec
+*.npz
+
+# Secrets & environment
+.env
+.env.*
+.streamlit/secrets.toml
 
 # OS / Editor
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+
+# Local / private / non-MIT data
+ngetes/
+docs/
+bertual_full_2stage_export/
+eval_kbbi.md
+5025221195_Ahmad Fadhilah Mappisara.pdf

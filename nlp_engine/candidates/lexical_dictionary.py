@@ -35,8 +35,9 @@ class LexicalDictionary:
             return []
 
         raw_words: List[str] = []
-        if sense_id is not None and sense_id in word_entry:
-            raw_words = list(word_entry[sense_id])
+        if sense_id is not None:
+            # Strict sense filtering: NEVER leak synonyms from other senses when sense_id is specified
+            raw_words = list(word_entry.get(sense_id, []))
         else:
             seen = set()
             for syn_list in word_entry.values():

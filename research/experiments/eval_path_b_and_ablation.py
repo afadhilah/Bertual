@@ -42,6 +42,14 @@ from nlp_engine.understanding.wsd_gloss import GlossWSDClassifier, load_senses_i
 from research.evaluation.ls_metrics import aggregate_ls_metrics, score_single_ls_item
 
 _VALID_WORD_RE = re.compile(r"^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:-[A-Za-zÀ-ÖØ-öø-ÿ]+)*$")
+_MLM_STOPWORDS = {
+    "yang", "dan", "di", "ke", "dari", "pada", "untuk", "dengan", "atau", "ini", "itu",
+    "tersebut", "adalah", "ialah", "dalam", "oleh", "sebagai", "karena", "sebab", "jika",
+    "bila", "agar", "supaya", "bahwa", "saat", "ketika", "saya", "aku", "kamu", "dia",
+    "ia", "kami", "kita", "mereka", "para", "sang", "si", "juga", "hanya", "saja", "pun",
+    "tidak", "bukan", "sudah", "telah", "belum", "akan", "harus", "ingin", "secara",
+    "sebuah", "suatu", "beberapa", "semua", "setiap",
+}
 
 
 def evaluate_path_b_variants_single(
@@ -97,7 +105,12 @@ def evaluate_path_b_variants_single(
                 if not tok or tok.startswith("##") or tok.startswith("["):
                     continue
                 cleaned = tok.strip().lower()
-                if len(cleaned) < 2 or not _VALID_WORD_RE.match(cleaned) or cleaned == t_low:
+                if (
+                    len(cleaned) < 2
+                    or not _VALID_WORD_RE.match(cleaned)
+                    or cleaned == t_low
+                    or cleaned in _MLM_STOPWORDS
+                ):
                     continue
                 if cleaned not in seen:
                     seen.add(cleaned)
