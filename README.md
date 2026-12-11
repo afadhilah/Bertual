@@ -1,6 +1,6 @@
 # BERTual
 
-**BERTual** adalah proyek penelitian skripsi untuk *Context-Aware Lexical Understanding and Substitution* bahasa Indonesia berbasis IndoBERT.
+**BERTual** adalah proyek penelitian untuk *Context-Aware Lexical Understanding and Substitution* bahasa Indonesia berbasis IndoBERT.
 
 Fokus utama penelitian:
 1. **Dataset Bahasa Indonesia:** dataset WSD (30–50 kata ambigu: homonim & polisemi) dan dataset *Lexical Substitution* (skema usulan bebas ala LS07) dengan kontrol kualitas dan *inter-annotator agreement* terlapor.
