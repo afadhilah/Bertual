@@ -116,6 +116,8 @@ class GlossWSDClassifier:
         temperature: float = 1.0,
         encoder=None,
         layer_strategy: str = "last4_avg",
+        seen_words: Optional[Sequence[str]] = None,
+        use_zeroshot_for_unseen: bool = False,
     ) -> None:
         self.senses_inventory = senses_inventory
         self.gloss_vectors = gloss_vectors
@@ -124,6 +126,8 @@ class GlossWSDClassifier:
         self.temperature = float(temperature)
         self.encoder = encoder
         self.layer_strategy = layer_strategy
+        self.seen_words: set[str] = {w.lower() for w in (seen_words or ())}
+        self.use_zeroshot_for_unseen: bool = bool(use_zeroshot_for_unseen)
         self.head = GlossBiEncoderHead(input_dim=input_dim, proj_dim=proj_dim)
 
     def fit(
@@ -142,6 +146,7 @@ class GlossWSDClassifier:
         np.random.seed(seed)
 
         self.head = GlossBiEncoderHead(input_dim=self.input_dim, proj_dim=self.proj_dim)
+        self.seen_words = {w.lower() for w in train_targets}
         self.head.train()
         optimizer = torch.optim.AdamW(self.head.parameters(), lr=lr, weight_decay=weight_decay)
 
@@ -215,7 +220,15 @@ class GlossWSDClassifier:
                 np.stack([self.gloss_vectors[sid] for sid in sids], axis=0),
                 dtype=torch.float32,
             )
-            raw_logits = self.head.score(h_t, g_t)
+            if (
+                self.use_zeroshot_for_unseen
+                and self.seen_words
+                and target_word.lower() not in self.seen_words
+            ):
+                scale = self.head.logit_scale.clamp(1.0, 30.0)
+                raw_logits = (F.normalize(g_t, dim=-1) @ F.normalize(h_t, dim=-1)) * scale
+            else:
+                raw_logits = self.head.score(h_t, g_t)
             cal_probs = torch.softmax(raw_logits / max(self.temperature, 1e-3), dim=-1)
 
         logit_map = {sid: float(val) for sid, val in zip(sids, raw_logits.tolist())}
@@ -244,6 +257,7 @@ class GlossWSDClassifier:
                 "proj_dim": self.proj_dim,
                 "temperature": self.temperature,
                 "layer_strategy": self.layer_strategy,
+                "seen_words": sorted(self.seen_words),
                 "state_dict": self.head.state_dict(),
                 "gloss_vectors": self.gloss_vectors,
             },
@@ -266,6 +280,7 @@ class GlossWSDClassifier:
             temperature=ckpt.get("temperature", 1.0),
             encoder=encoder,
             layer_strategy=ckpt.get("layer_strategy", "last4_avg"),
+            seen_words=ckpt.get("seen_words"),
         )
         obj.head.load_state_dict(ckpt["state_dict"])
         obj.head.eval()
